@@ -1,0 +1,4202 @@
+[
+  {
+    "file": "utils/domGenerator.js",
+    "summary": "Swapped innerHTML for textContent, deduplicated the class helpers into one updateClasses core, coalesced valueless attributes, and pruned unused exports.",
+    "hunks": [
+      {
+        "header": "@@ -12,7 +12,7 @@",
+        "groups": [
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 12,
+                "newLine": 12,
+                "code": ""
+              },
+              {
+                "oldLine": 13,
+                "newLine": 13,
+                "code": "  if (content !== undefined && content !== null && content !== \"\") {"
+              },
+              {
+                "oldLine": 14,
+                "newLine": 14,
+                "code": "    if (typeof content === \"string\" || typeof content === \"number\") {"
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 15,
+                "code": "      element.innerHTML = String(content);"
+              },
+              {
+                "kind": "add",
+                "newLine": 15,
+                "code": "      element.textContent = String(content);"
+              }
+            ],
+            "note": "notes.md (Dec 4): use textContent instead of innerHTML (safer, avoids HTML parsing, no accidental HTML execution)."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 16,
+                "newLine": 16,
+                "code": "    } else if (content instanceof Node) {"
+              },
+              {
+                "oldLine": 17,
+                "newLine": 17,
+                "code": "      element.appendChild(content);"
+              },
+              {
+                "oldLine": 18,
+                "newLine": 18,
+                "code": "    } else if (Array.isArray(content)) {"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": "@@ -38,51 +38,40 @@",
+        "groups": [
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 38,
+                "newLine": 38,
+                "code": "};"
+              },
+              {
+                "oldLine": 39,
+                "newLine": 39,
+                "code": ""
+              },
+              {
+                "oldLine": 40,
+                "newLine": 40,
+                "code": "/**"
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "oldLine": 42,
+                "newLine": 42,
+                "code": " * @param {Element} element"
+              },
+              {
+                "oldLine": 43,
+                "newLine": 44,
+                "code": " * @param {...(string|string[])} classNames"
+              },
+              {
+                "oldLine": 44,
+                "newLine": 45,
+                "code": " */"
+              },
+              {
+                "kind": "del",
+                "oldLine": 45,
+                "code": "let addClass = function (element, ...classNames) {"
+              },
+              {
+                "kind": "del",
+                "oldLine": 46,
+                "code": "  if (element instanceof Element) {"
+              },
+              {
+                "kind": "del",
+                "oldLine": 47,
+                "code": "    const classes = classNames"
+              },
+              {
+                "kind": "del",
+                "oldLine": 48,
+                "code": "      .flat()"
+              },
+              {
+                "kind": "del",
+                "oldLine": 49,
+                "code": "      .flatMap((c) => (typeof c === \"string\" ? c.trim().split(/\\s+/) : c))"
+              },
+              {
+                "kind": "del",
+                "oldLine": 50,
+                "code": "      .filter(Boolean);"
+              },
+              {
+                "kind": "add",
+                "newLine": 46,
+                "code": "function updateClasses(element, action, ...classNames) {"
+              },
+              {
+                "kind": "add",
+                "newLine": 47,
+                "code": "  if (!(element instanceof Element)) return;"
+              },
+              {
+                "oldLine": 51,
+                "newLine": 48,
+                "code": ""
+              },
+              {
+                "kind": "del",
+                "oldLine": 52,
+                "code": "    if (classes.length > 0) {"
+              },
+              {
+                "kind": "del",
+                "oldLine": 53,
+                "code": "      element.classList.add(...classes);"
+              },
+              {
+                "kind": "del",
+                "oldLine": 54,
+                "code": "    }"
+              },
+              {
+                "kind": "add",
+                "newLine": 49,
+                "code": "  const classes = classNames"
+              },
+              {
+                "kind": "add",
+                "newLine": 50,
+                "code": "    .flat()"
+              },
+              {
+                "kind": "add",
+                "newLine": 51,
+                "code": "    .flatMap((c) => (typeof c === \"string\" ? c.trim().split(/\\s+/) : c))"
+              },
+              {
+                "kind": "add",
+                "newLine": 52,
+                "code": "    .filter(Boolean);"
+              },
+              {
+                "kind": "add",
+                "newLine": 53,
+                "code": ""
+              },
+              {
+                "kind": "add",
+                "newLine": 54,
+                "code": "  if (classes.length > 0) {"
+              },
+              {
+                "kind": "add",
+                "newLine": 55,
+                "code": "    element.classList[action](...classes);"
+              },
+              {
+                "oldLine": 55,
+                "newLine": 56,
+                "code": "  }"
+              },
+              {
+                "kind": "del",
+                "oldLine": 56,
+                "code": "};"
+              },
+              {
+                "kind": "add",
+                "newLine": 57,
+                "code": "}"
+              },
+              {
+                "oldLine": 57,
+                "newLine": 58,
+                "code": ""
+              },
+              {
+                "oldLine": 58,
+                "newLine": 59,
+                "code": "/**"
+              },
+              {
+                "oldLine": 60,
+                "newLine": 61,
+                "code": " * @param {Element} element"
+              },
+              {
+                "oldLine": 61,
+                "newLine": 62,
+                "code": " * @param {...(string|string[])} classNames"
+              },
+              {
+                "oldLine": 62,
+                "newLine": 63,
+                "code": " */"
+              },
+              {
+                "kind": "del",
+                "oldLine": 63,
+                "code": "let removeClass = function (element, ...classNames) {"
+              },
+              {
+                "kind": "del",
+                "oldLine": 64,
+                "code": "  if (element instanceof Element) {"
+              },
+              {
+                "kind": "del",
+                "oldLine": 65,
+                "code": "    const classes = classNames"
+              },
+              {
+                "kind": "del",
+                "oldLine": 66,
+                "code": "      .flat()"
+              },
+              {
+                "kind": "del",
+                "oldLine": 67,
+                "code": "      .flatMap((c) => (typeof c === \"string\" ? c.trim().split(/\\s+/) : c))"
+              },
+              {
+                "kind": "del",
+                "oldLine": 68,
+                "code": "      .filter(Boolean);"
+              },
+              {
+                "kind": "del",
+                "oldLine": 69,
+                "code": ""
+              },
+              {
+                "kind": "del",
+                "oldLine": 70,
+                "code": "    if (classes.length > 0) {"
+              },
+              {
+                "kind": "del",
+                "oldLine": 71,
+                "code": "      element.classList.remove(...classes);"
+              },
+              {
+                "kind": "del",
+                "oldLine": 72,
+                "code": "    }"
+              },
+              {
+                "kind": "del",
+                "oldLine": 73,
+                "code": "  }"
+              },
+              {
+                "kind": "add",
+                "newLine": 64,
+                "code": "let addClass = function (element, ...classNames) {"
+              },
+              {
+                "kind": "add",
+                "newLine": 65,
+                "code": "  updateClasses(element, \"add\", ...classNames);"
+              },
+              {
+                "oldLine": 74,
+                "newLine": 66,
+                "code": "};"
+              },
+              {
+                "oldLine": 75,
+                "newLine": 67,
+                "code": ""
+              },
+              {
+                "oldLine": 76,
+                "newLine": 68,
+                "code": "/**"
+              },
+              {
+                "oldLine": 78,
+                "newLine": 70,
+                "code": " * @param {Element} element"
+              },
+              {
+                "oldLine": 81,
+                "newLine": 72,
+                "code": " */"
+              },
+              {
+                "kind": "del",
+                "oldLine": 82,
+                "code": "let toggleClass = function (element, className, force) {"
+              },
+              {
+                "kind": "del",
+                "oldLine": 83,
+                "code": "  if (element instanceof Element && typeof className === \"string\") {"
+              },
+              {
+                "kind": "del",
+                "oldLine": 84,
+                "code": "    return element.classList.toggle(className, force);"
+              },
+              {
+                "kind": "del",
+                "oldLine": 85,
+                "code": "  }"
+              },
+              {
+                "kind": "add",
+                "newLine": 73,
+                "code": "let removeClass = function (element, ...classNames) {"
+              },
+              {
+                "kind": "add",
+                "newLine": 74,
+                "code": "  updateClasses(element, \"remove\", ...classNames);"
+              }
+            ],
+            "note": "notes.md (Dec 4-6): remove unused code (removeClass/toggleClass) and dedupe class logic into one updateClasses() core."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 86,
+                "newLine": 75,
+                "code": "};"
+              },
+              {
+                "oldLine": 87,
+                "newLine": 76,
+                "code": ""
+              },
+              {
+                "oldLine": 88,
+                "newLine": 77,
+                "code": "/**"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": "@@ -102,43 +91,30 @@",
+        "groups": [
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 102,
+                "newLine": 91,
+                "code": "};"
+              },
+              {
+                "oldLine": 103,
+                "newLine": 92,
+                "code": ""
+              },
+              {
+                "oldLine": 104,
+                "newLine": 93,
+                "code": "/**"
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "oldLine": 106,
+                "newLine": 96,
+                "code": " * @param {Element} element"
+              },
+              {
+                "oldLine": 107,
+                "newLine": 97,
+                "code": " * @param {Object|string} attr - Attribute name or key-value object of attributes"
+              },
+              {
+                "oldLine": 109,
+                "newLine": 99,
+                "code": " */"
+              },
+              {
+                "oldLine": 110,
+                "newLine": 100,
+                "code": "let addAttribute = function (element, attr, value) {"
+              },
+              {
+                "oldLine": 111,
+                "newLine": 101,
+                "code": "  if (element instanceof Element && attr) {"
+              },
+              {
+                "oldLine": 112,
+                "newLine": 102,
+                "code": "    if (typeof attr === \"object\") {"
+              },
+              {
+                "oldLine": 113,
+                "newLine": 103,
+                "code": "      for (const [key, val] of Object.entries(attr)) {"
+              },
+              {
+                "kind": "del",
+                "oldLine": 114,
+                "code": "        element.setAttribute(key, val);"
+              },
+              {
+                "kind": "add",
+                "newLine": 104,
+                "code": "        element.setAttribute(key, val ?? \"\");"
+              },
+              {
+                "oldLine": 115,
+                "newLine": 105,
+                "code": "      }"
+              },
+              {
+                "kind": "del",
+                "oldLine": 116,
+                "code": "    } else if (typeof attr === \"string\" && value !== undefined) {"
+              },
+              {
+                "kind": "del",
+                "oldLine": 117,
+                "code": "      element.setAttribute(attr, value);"
+              },
+              {
+                "kind": "add",
+                "newLine": 106,
+                "code": "    } else if (typeof attr === \"string\") {"
+              },
+              {
+                "kind": "add",
+                "newLine": 107,
+                "code": "      element.setAttribute(attr, value ?? \"\");"
+              }
+            ],
+            "note": "notes.md (Dec 6): allow valueless attributes by storing '' (val ?? \"\") instead of skipping undefined values."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 118,
+                "newLine": 108,
+                "code": "    }"
+              },
+              {
+                "oldLine": 119,
+                "newLine": 109,
+                "code": "  }"
+              },
+              {
+                "oldLine": 120,
+                "newLine": 110,
+                "code": "};"
+              },
+              {
+                "oldLine": 121,
+                "newLine": 111,
+                "code": ""
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 127,
+                "code": "let removeAttribute = function (element, attr) {"
+              },
+              {
+                "kind": "del",
+                "oldLine": 128,
+                "code": "  if (element instanceof Element && typeof attr === \"string\") {"
+              },
+              {
+                "kind": "del",
+                "oldLine": 129,
+                "code": "    element.removeAttribute(attr);"
+              },
+              {
+                "kind": "del",
+                "oldLine": 130,
+                "code": "  }"
+              },
+              {
+                "kind": "del",
+                "oldLine": 131,
+                "code": "};"
+              },
+              {
+                "kind": "del",
+                "oldLine": 132,
+                "code": ""
+              },
+              {
+                "kind": "del",
+                "oldLine": 133,
+                "code": ""
+              }
+            ],
+            "note": "notes.md (Dec 6): prune unused removeAttribute() export; keep the module small."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 134,
+                "newLine": 112,
+                "code": "let domGenerator = {"
+              },
+              {
+                "oldLine": 135,
+                "newLine": 113,
+                "code": "  createTag,"
+              },
+              {
+                "oldLine": 136,
+                "newLine": 114,
+                "code": "  addClass,"
+              },
+              {
+                "oldLine": 137,
+                "newLine": 115,
+                "code": "  removeClass,"
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 138,
+                "code": "  toggleClass,"
+              }
+            ],
+            "note": "notes.md (Dec 6): remove unused toggleClass() from the public API."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 139,
+                "newLine": 116,
+                "code": "  applyStyle,"
+              },
+              {
+                "oldLine": 140,
+                "newLine": 117,
+                "code": "  addAttribute,"
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 141,
+                "code": "  removeAttribute,"
+              }
+            ],
+            "note": "notes.md (Dec 6): remove unused removeAttribute() from the public API."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 142,
+                "newLine": 118,
+                "code": "};"
+              },
+              {
+                "oldLine": 143,
+                "newLine": 119,
+                "code": ""
+              },
+              {
+                "oldLine": 144,
+                "newLine": 120,
+                "code": "export { domGenerator };"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "utils/typeAsync.js",
+    "summary": "Tuned the typing defaults and cut typeSegments down to two arguments with automatic link styling.",
+    "hunks": [
+      {
+        "header": "@@ -12,7 +12,7 @@",
+        "groups": [
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 12,
+                "newLine": 12,
+                "code": " * @param {number} [variation=15] - Random speed variation in ms"
+              },
+              {
+                "oldLine": 13,
+                "newLine": 13,
+                "code": " * @returns {Promise<void>}"
+              },
+              {
+                "oldLine": 14,
+                "newLine": 14,
+                "code": " */"
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 15,
+                "code": "export function typeAsync(element, text, speed = 40, variation = 15) {"
+              },
+              {
+                "kind": "add",
+                "newLine": 15,
+                "code": "export function typeAsync(element, text, speed = 20, variation = 5) {"
+              }
+            ],
+            "note": "notes.md (Dec 8 context): tune typing speed defaults for the portfolio's pacing."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 16,
+                "newLine": 16,
+                "code": "  return new Promise((resolve) => {"
+              },
+              {
+                "oldLine": 17,
+                "newLine": 17,
+                "code": "    const typer = new TypeIt({"
+              },
+              {
+                "oldLine": 18,
+                "newLine": 18,
+                "code": "      element,"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": "@@ -31,36 +31,32 @@",
+        "groups": [
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 31,
+                "newLine": 31,
+                "code": ""
+              },
+              {
+                "oldLine": 32,
+                "newLine": 32,
+                "code": "/**"
+              },
+              {
+                "oldLine": 33,
+                "newLine": 33,
+                "code": " * Sequentially types plain text and link segments into a parent element."
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "oldLine": 35,
+                "newLine": 35,
+                "code": " * @param {HTMLElement} container - Parent element to receive typed child nodes"
+              },
+              {
+                "oldLine": 39,
+                "newLine": 37,
+                "code": " * @returns {Promise<void>}"
+              },
+              {
+                "oldLine": 40,
+                "newLine": 38,
+                "code": " */"
+              },
+              {
+                "kind": "del",
+                "oldLine": 41,
+                "code": "export async function typeSegments("
+              },
+              {
+                "kind": "del",
+                "oldLine": 42,
+                "code": "  container,"
+              },
+              {
+                "kind": "del",
+                "oldLine": 43,
+                "code": "  segments,"
+              },
+              {
+                "kind": "del",
+                "oldLine": 44,
+                "code": "  speed = 40,"
+              },
+              {
+                "kind": "del",
+                "oldLine": 45,
+                "code": "  variation = 15"
+              },
+              {
+                "kind": "del",
+                "oldLine": 46,
+                "code": ") {"
+              },
+              {
+                "kind": "add",
+                "newLine": 39,
+                "code": "export async function typeSegments(container, segments) {"
+              }
+            ],
+            "note": "notes.md (Dec 8): typeSegments() reduced to two arguments (container, segments) to simplify the API."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 47,
+                "newLine": 40,
+                "code": "  for (const segment of segments) {"
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 48,
+                "code": "    const config = typeof segment === \"string\" ? { text: segment } : segment;"
+              },
+              {
+                "kind": "del",
+                "oldLine": 49,
+                "code": "    const isLink = Boolean(config.href);"
+              },
+              {
+                "kind": "del",
+                "oldLine": 50,
+                "code": "    const node = domGenerator.createTag(isLink ? \"a\" : \"span\", \"\", {"
+              },
+              {
+                "kind": "del",
+                "oldLine": 51,
+                "code": "      className: config.className,"
+              },
+              {
+                "kind": "del",
+                "oldLine": 52,
+                "code": "      attrs: isLink"
+              },
+              {
+                "kind": "add",
+                "newLine": 41,
+                "code": "    const isLink = typeof segment !== \"string\" && Boolean(segment?.href);"
+              },
+              {
+                "kind": "add",
+                "newLine": 42,
+                "code": "    const text = typeof segment === \"string\" ? segment : segment.text;"
+              },
+              {
+                "kind": "add",
+                "newLine": 43,
+                "code": "    const node = domGenerator.createTag("
+              },
+              {
+                "kind": "add",
+                "newLine": 44,
+                "code": "      isLink ? \"a\" : \"span\","
+              },
+              {
+                "kind": "add",
+                "newLine": 45,
+                "code": "      \"\","
+              },
+              {
+                "kind": "add",
+                "newLine": 46,
+                "code": "      isLink"
+              },
+              {
+                "oldLine": 53,
+                "newLine": 47,
+                "code": "        ? {"
+              },
+              {
+                "kind": "del",
+                "oldLine": 54,
+                "code": "            href: config.href,"
+              },
+              {
+                "kind": "add",
+                "newLine": 48,
+                "code": "          className: \"terminal-link\","
+              },
+              {
+                "kind": "add",
+                "newLine": 49,
+                "code": "          attrs: {"
+              },
+              {
+                "kind": "add",
+                "newLine": 50,
+                "code": "            href: segment.href,"
+              },
+              {
+                "oldLine": 55,
+                "newLine": 51,
+                "code": "            target: \"_blank\","
+              },
+              {
+                "oldLine": 56,
+                "newLine": 52,
+                "code": "            rel: \"noopener noreferrer\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 57,
+                "code": "            ...config.attrs,"
+              },
+              {
+                "kind": "del",
+                "oldLine": 58,
+                "code": "          }"
+              },
+              {
+                "kind": "del",
+                "oldLine": 59,
+                "code": "        : config.attrs,"
+              },
+              {
+                "kind": "del",
+                "oldLine": 60,
+                "code": "    });"
+              },
+              {
+                "kind": "add",
+                "newLine": 53,
+                "code": "          },"
+              },
+              {
+                "kind": "add",
+                "newLine": 54,
+                "code": "        }"
+              },
+              {
+                "kind": "add",
+                "newLine": 55,
+                "code": "        : undefined"
+              },
+              {
+                "kind": "add",
+                "newLine": 56,
+                "code": "    );"
+              }
+            ],
+            "note": "notes.md (Dec 8): infer link vs text from the segment; auto-apply terminal-link styling instead of extra args."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 61,
+                "newLine": 57,
+                "code": ""
+              },
+              {
+                "oldLine": 62,
+                "newLine": 58,
+                "code": "    container.appendChild(node);"
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 63,
+                "code": "    await typeAsync(node, config.text, speed, variation);"
+              },
+              {
+                "kind": "add",
+                "newLine": 59,
+                "code": "    await typeAsync(node, text, 35, 15);"
+              }
+            ],
+            "note": "notes.md (Dec 8): part of the typeSegments() argument simplification."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 64,
+                "newLine": 60,
+                "code": "  }"
+              },
+              {
+                "oldLine": 65,
+                "newLine": 61,
+                "code": "}"
+              },
+              {
+                "oldLine": 66,
+                "newLine": 62,
+                "code": ""
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "main.js",
+    "summary": "Simplified the TypeIt link call, added Step 4, and replaced SVG markup strings with real SVGElement nodes.",
+    "hunks": [
+      {
+        "header": "@@ -9,6 +9,7 @@",
+        "groups": [
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 9,
+                "newLine": 9,
+                "code": "import { openSettings, loadSavedTheme } from \"./utils/settingsManager.js\";"
+              },
+              {
+                "oldLine": 10,
+                "newLine": 10,
+                "code": "import { BRAND_ICON_PATH } from \"./utils/brandIconData.js\";"
+              },
+              {
+                "oldLine": 11,
+                "newLine": 11,
+                "code": "import { toggleOverlay } from \"./utils/photoOverlay.js\";"
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "add",
+                "newLine": 12,
+                "code": "import { renderRefactorDiff } from \"./utils/refactorDiff.js\";"
+              }
+            ],
+            "note": "notes.md (Dec 8): render the refactor diff on-site to show AI code was read/pruned (human touch)."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 12,
+                "newLine": 13,
+                "code": ""
+              },
+              {
+                "oldLine": 13,
+                "newLine": 14,
+                "code": "const body = document.getElementById(\"body\");"
+              },
+              {
+                "oldLine": 14,
+                "newLine": 15,
+                "code": ""
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": "@@ -109,28 +110,57 @@",
+        "groups": [
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 109,
+                "newLine": 110,
+                "code": ""
+              },
+              {
+                "oldLine": 110,
+                "newLine": 111,
+                "code": "  const step3Links = domGenerator.createTag(\"p\", \"\");"
+              },
+              {
+                "oldLine": 111,
+                "newLine": 112,
+                "code": "  container.appendChild(step3Links);"
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 112,
+                "code": "  await typeSegments("
+              },
+              {
+                "kind": "del",
+                "oldLine": 113,
+                "code": "    step3Links,"
+              },
+              {
+                "kind": "del",
+                "oldLine": 114,
+                "code": "    ["
+              },
+              {
+                "kind": "del",
+                "oldLine": 115,
+                "code": "      \"Check out \","
+              },
+              {
+                "kind": "del",
+                "oldLine": 116,
+                "code": "      {"
+              },
+              {
+                "kind": "del",
+                "oldLine": 117,
+                "code": "        text: \"TypeIt on GitHub\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 118,
+                "code": "        href: \"https://github.com/JithinAji/TypeIt\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 119,
+                "code": "        className: \"terminal-link\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 120,
+                "code": "      },"
+              },
+              {
+                "kind": "del",
+                "oldLine": 121,
+                "code": "      \" or try the \","
+              },
+              {
+                "kind": "del",
+                "oldLine": 122,
+                "code": "      {"
+              },
+              {
+                "kind": "del",
+                "oldLine": 123,
+                "code": "        text: \"live demo\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 124,
+                "code": "        href: \"https://jithinaji.github.io/TypeIt/\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 125,
+                "code": "        className: \"terminal-link\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 126,
+                "code": "      },"
+              },
+              {
+                "kind": "del",
+                "oldLine": 127,
+                "code": "      \".\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 128,
+                "code": "    ],"
+              },
+              {
+                "kind": "add",
+                "newLine": 113,
+                "code": "  await typeSegments(step3Links, ["
+              },
+              {
+                "kind": "add",
+                "newLine": 114,
+                "code": "    \"Check out \","
+              },
+              {
+                "kind": "add",
+                "newLine": 115,
+                "code": "    {"
+              },
+              {
+                "kind": "add",
+                "newLine": 116,
+                "code": "      text: \"TypeIt on GitHub\","
+              },
+              {
+                "kind": "add",
+                "newLine": 117,
+                "code": "      href: \"https://github.com/JithinAji/TypeIt\","
+              },
+              {
+                "kind": "add",
+                "newLine": 118,
+                "code": "    },"
+              },
+              {
+                "kind": "add",
+                "newLine": 119,
+                "code": "    \" or try the \","
+              },
+              {
+                "kind": "add",
+                "newLine": 120,
+                "code": "    {"
+              },
+              {
+                "kind": "add",
+                "newLine": 121,
+                "code": "      text: \"live demo\","
+              },
+              {
+                "kind": "add",
+                "newLine": 122,
+                "code": "      href: \"https://jithinaji.github.io/TypeIt/\","
+              },
+              {
+                "kind": "add",
+                "newLine": 123,
+                "code": "    },"
+              },
+              {
+                "kind": "add",
+                "newLine": 124,
+                "code": "    \".\","
+              },
+              {
+                "kind": "add",
+                "newLine": 125,
+                "code": "  ]);"
+              }
+            ],
+            "note": "notes.md (Dec 8): typeSegments() now takes fewer arguments, so the manual link config is replaced by the simpler segment array."
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "add",
+                "newLine": 126,
+                "code": ""
+              },
+              {
+                "kind": "add",
+                "newLine": 128,
+                "code": "  const step4 = domGenerator.createTag(\"h3\", \"\");"
+              },
+              {
+                "kind": "add",
+                "newLine": 129,
+                "code": "  container.appendChild(step4);"
+              },
+              {
+                "kind": "add",
+                "newLine": 130,
+                "code": "  await typeAsync(step4, \"Step 4: Refactor the code\", 50, 20);"
+              },
+              {
+                "kind": "add",
+                "newLine": 131,
+                "code": ""
+              },
+              {
+                "kind": "add",
+                "newLine": 133,
+                "code": "  await waitUserContinue(container);"
+              },
+              {
+                "kind": "add",
+                "newLine": 134,
+                "code": ""
+              },
+              {
+                "kind": "add",
+                "newLine": 136,
+                "code": "  const step4Content = domGenerator.createTag(\"p\", \"\");"
+              },
+              {
+                "kind": "add",
+                "newLine": 137,
+                "code": "  container.appendChild(step4Content);"
+              },
+              {
+                "kind": "add",
+                "newLine": 138,
+                "code": "  await typeAsync("
+              },
+              {
+                "kind": "add",
+                "newLine": 139,
+                "code": "    step4Content,"
+              },
+              {
+                "kind": "add",
+                "newLine": 140,
+                "code": "    \"The AI generated code needs to be read and pruned. You know for the human touch and I wanted to prove that I do understand code.\","
+              }
+            ],
+            "note": "notes.md (Dec 8): Step 4 explains that AI-generated code must be read and pruned to prove the human touch."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 129,
+                "newLine": 141,
+                "code": "    35,"
+              },
+              {
+                "oldLine": 130,
+                "newLine": 142,
+                "code": "    15"
+              },
+              {
+                "oldLine": 131,
+                "newLine": 143,
+                "code": "  );"
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "add",
+                "newLine": 144,
+                "code": ""
+              },
+              {
+                "kind": "add",
+                "newLine": 145,
+                "code": "  renderRefactorDiff(container);"
+              }
+            ],
+            "note": "notes.md (Dec 8): mount the Refactor Diff component after the Step 4 intro."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 132,
+                "newLine": 146,
+                "code": "}"
+              },
+              {
+                "oldLine": 133,
+                "newLine": 147,
+                "code": ""
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "add",
+                "newLine": 148,
+                "code": "const SVG_NS = \"http://www.w3.org/2000/svg\";"
+              },
+              {
+                "kind": "add",
+                "newLine": 149,
+                "code": ""
+              },
+              {
+                "kind": "add",
+                "newLine": 157,
+                "code": "function createSvgElement(tagName, attrs = {}, children = []) {"
+              },
+              {
+                "kind": "add",
+                "newLine": 158,
+                "code": "  const element = document.createElementNS(SVG_NS, tagName);"
+              },
+              {
+                "kind": "add",
+                "newLine": 159,
+                "code": "  domGenerator.addAttribute(element, attrs);"
+              },
+              {
+                "kind": "add",
+                "newLine": 160,
+                "code": "  children.forEach((child) => element.appendChild(child));"
+              },
+              {
+                "kind": "add",
+                "newLine": 161,
+                "code": "  return element;"
+              },
+              {
+                "kind": "add",
+                "newLine": 162,
+                "code": "}"
+              },
+              {
+                "kind": "add",
+                "newLine": 163,
+                "code": ""
+              }
+            ],
+            "note": "notes.md (Dec 4): createElementNS was the open question, so SVG creation moves into a dedicated helper."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 134,
+                "newLine": 164,
+                "code": "function addNavbar(onSettingsClick) {"
+              },
+              {
+                "oldLine": 135,
+                "newLine": 165,
+                "code": "  const navbar = domGenerator.createTag(\"nav\", \"\", {"
+              },
+              {
+                "oldLine": 136,
+                "newLine": 166,
+                "code": "    className: \"site-navbar\","
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": "@@ -153,10 +183,34 @@",
+        "groups": [
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 153,
+                "newLine": 183,
+                "code": "    toggleOverlay();"
+              },
+              {
+                "oldLine": 154,
+                "newLine": 184,
+                "code": "  });"
+              },
+              {
+                "oldLine": 155,
+                "newLine": 185,
+                "code": ""
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 156,
+                "code": "  const brandSvg = `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 208 211\" class=\"brand-icon-svg\" aria-hidden=\"true\" focusable=\"false\">"
+              },
+              {
+                "kind": "del",
+                "oldLine": 157,
+                "code": "    <rect x=\"5\" y=\"5\" width=\"198\" height=\"201\" rx=\"16\" class=\"brand-bg\" fill=\"var(--theme-bg, #0d0d0d)\" stroke=\"currentColor\" stroke-width=\"10\"/>"
+              },
+              {
+                "kind": "del",
+                "oldLine": 158,
+                "code": "    <path class=\"brand-glyph\" d=\"${BRAND_ICON_PATH}\" fill=\"currentColor\"/>"
+              },
+              {
+                "kind": "del",
+                "oldLine": 159,
+                "code": "  </svg>`;"
+              },
+              {
+                "kind": "add",
+                "newLine": 186,
+                "code": "  const brandSvg = createSvgElement("
+              },
+              {
+                "kind": "add",
+                "newLine": 187,
+                "code": "    \"svg\","
+              },
+              {
+                "kind": "add",
+                "newLine": 188,
+                "code": "    {"
+              },
+              {
+                "kind": "add",
+                "newLine": 189,
+                "code": "      xmlns: SVG_NS,"
+              },
+              {
+                "kind": "add",
+                "newLine": 190,
+                "code": "      viewBox: \"0 0 208 211\","
+              },
+              {
+                "kind": "add",
+                "newLine": 191,
+                "code": "      class: \"brand-icon-svg\","
+              },
+              {
+                "kind": "add",
+                "newLine": 192,
+                "code": "      \"aria-hidden\": \"true\","
+              },
+              {
+                "kind": "add",
+                "newLine": 193,
+                "code": "      focusable: \"false\","
+              },
+              {
+                "kind": "add",
+                "newLine": 194,
+                "code": "    },"
+              },
+              {
+                "kind": "add",
+                "newLine": 195,
+                "code": "    ["
+              },
+              {
+                "kind": "add",
+                "newLine": 196,
+                "code": "      createSvgElement(\"rect\", {"
+              },
+              {
+                "kind": "add",
+                "newLine": 197,
+                "code": "        x: \"5\","
+              },
+              {
+                "kind": "add",
+                "newLine": 198,
+                "code": "        y: \"5\","
+              },
+              {
+                "kind": "add",
+                "newLine": 199,
+                "code": "        width: \"198\","
+              },
+              {
+                "kind": "add",
+                "newLine": 200,
+                "code": "        height: \"201\","
+              },
+              {
+                "kind": "add",
+                "newLine": 201,
+                "code": "        rx: \"16\","
+              },
+              {
+                "kind": "add",
+                "newLine": 202,
+                "code": "        class: \"brand-bg\","
+              },
+              {
+                "kind": "add",
+                "newLine": 203,
+                "code": "        fill: \"var(--theme-bg, #0d0d0d)\","
+              },
+              {
+                "kind": "add",
+                "newLine": 204,
+                "code": "        stroke: \"currentColor\","
+              },
+              {
+                "kind": "add",
+                "newLine": 205,
+                "code": "        \"stroke-width\": \"10\","
+              },
+              {
+                "kind": "add",
+                "newLine": 206,
+                "code": "      }),"
+              },
+              {
+                "kind": "add",
+                "newLine": 207,
+                "code": "      createSvgElement(\"path\", {"
+              },
+              {
+                "kind": "add",
+                "newLine": 208,
+                "code": "        class: \"brand-glyph\","
+              },
+              {
+                "kind": "add",
+                "newLine": 209,
+                "code": "        d: BRAND_ICON_PATH,"
+              },
+              {
+                "kind": "add",
+                "newLine": 210,
+                "code": "        fill: \"currentColor\","
+              },
+              {
+                "kind": "add",
+                "newLine": 211,
+                "code": "      }),"
+              },
+              {
+                "kind": "add",
+                "newLine": 212,
+                "code": "    ]"
+              },
+              {
+                "kind": "add",
+                "newLine": 213,
+                "code": "  );"
+              }
+            ],
+            "note": "notes.md (Dec 4): replace the SVG string with createElementNS-based creation via createSvgElement()."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 160,
+                "newLine": 214,
+                "code": ""
+              },
+              {
+                "oldLine": 161,
+                "newLine": 215,
+                "code": "  const brandIconContainer = domGenerator.createTag(\"span\", brandSvg, {"
+              },
+              {
+                "oldLine": 162,
+                "newLine": 216,
+                "code": "    className: \"brand-icon\","
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": "@@ -172,10 +226,30 @@",
+        "groups": [
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 172,
+                "newLine": 226,
+                "code": "  navbar.appendChild(title);"
+              },
+              {
+                "oldLine": 173,
+                "newLine": 227,
+                "code": ""
+              },
+              {
+                "oldLine": 174,
+                "newLine": 228,
+                "code": "  // Right: Settings button"
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 175,
+                "code": "  const gearSvg = `<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\">"
+              },
+              {
+                "kind": "del",
+                "oldLine": 176,
+                "code": "    <path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\"/>"
+              },
+              {
+                "kind": "del",
+                "oldLine": 177,
+                "code": "    <circle cx=\"12\" cy=\"12\" r=\"3\"/>"
+              },
+              {
+                "kind": "del",
+                "oldLine": 178,
+                "code": "  </svg>`;"
+              },
+              {
+                "kind": "add",
+                "newLine": 229,
+                "code": "  const gearSvg = createSvgElement("
+              },
+              {
+                "kind": "add",
+                "newLine": 230,
+                "code": "    \"svg\","
+              },
+              {
+                "kind": "add",
+                "newLine": 231,
+                "code": "    {"
+              },
+              {
+                "kind": "add",
+                "newLine": 232,
+                "code": "      xmlns: SVG_NS,"
+              },
+              {
+                "kind": "add",
+                "newLine": 233,
+                "code": "      width: \"24\","
+              },
+              {
+                "kind": "add",
+                "newLine": 234,
+                "code": "      height: \"24\","
+              },
+              {
+                "kind": "add",
+                "newLine": 235,
+                "code": "      viewBox: \"0 0 24 24\","
+              },
+              {
+                "kind": "add",
+                "newLine": 236,
+                "code": "      fill: \"none\","
+              },
+              {
+                "kind": "add",
+                "newLine": 237,
+                "code": "      stroke: \"currentColor\","
+              },
+              {
+                "kind": "add",
+                "newLine": 238,
+                "code": "      \"stroke-width\": \"2\","
+              },
+              {
+                "kind": "add",
+                "newLine": 239,
+                "code": "      \"stroke-linecap\": \"round\","
+              },
+              {
+                "kind": "add",
+                "newLine": 240,
+                "code": "      \"stroke-linejoin\": \"round\","
+              },
+              {
+                "kind": "add",
+                "newLine": 241,
+                "code": "    },"
+              },
+              {
+                "kind": "add",
+                "newLine": 242,
+                "code": "    ["
+              },
+              {
+                "kind": "add",
+                "newLine": 243,
+                "code": "      createSvgElement(\"path\", {"
+              },
+              {
+                "kind": "add",
+                "newLine": 244,
+                "code": "        d: \"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\","
+              },
+              {
+                "kind": "add",
+                "newLine": 245,
+                "code": "      }),"
+              },
+              {
+                "kind": "add",
+                "newLine": 246,
+                "code": "      createSvgElement(\"circle\", {"
+              },
+              {
+                "kind": "add",
+                "newLine": 247,
+                "code": "        cx: \"12\","
+              },
+              {
+                "kind": "add",
+                "newLine": 248,
+                "code": "        cy: \"12\","
+              },
+              {
+                "kind": "add",
+                "newLine": 249,
+                "code": "        r: \"3\","
+              },
+              {
+                "kind": "add",
+                "newLine": 250,
+                "code": "      }),"
+              },
+              {
+                "kind": "add",
+                "newLine": 251,
+                "code": "    ]"
+              },
+              {
+                "kind": "add",
+                "newLine": 252,
+                "code": "  );"
+              }
+            ],
+            "note": "notes.md (Dec 4): build the gear SVG with createElementNS instead of an HTML string."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 179,
+                "newLine": 253,
+                "code": ""
+              },
+              {
+                "oldLine": 180,
+                "newLine": 254,
+                "code": "  const settingsBtn = domGenerator.createTag(\"button\", gearSvg, {"
+              },
+              {
+                "oldLine": 181,
+                "newLine": 255,
+                "code": "    className: \"settings-icon\","
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "utils/photoOverlay.js",
+    "summary": "Rebuilt the overlay with domGenerator and made isOpen the source of truth for its state.",
+    "hunks": [
+      {
+        "header": "@@ -1,31 +1,38 @@",
+        "groups": [
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 1,
+                "newLine": 1,
+                "code": "\"use strict\";"
+              },
+              {
+                "oldLine": 2,
+                "newLine": 2,
+                "code": ""
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "add",
+                "newLine": 3,
+                "code": "import { domGenerator } from \"./domGenerator.js\";"
+              },
+              {
+                "kind": "add",
+                "newLine": 4,
+                "code": ""
+              }
+            ],
+            "note": "notes.md (Dec 6): reuse domGenerator.js instead of redoing DOM creation by hand."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 3,
+                "newLine": 5,
+                "code": "let overlayElement = null;"
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "add",
+                "newLine": 6,
+                "code": "let isOpen = false;"
+              }
+            ],
+            "note": "notes.md (Dec 6): add shared open/closing state so open and close can guard each other."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 4,
+                "newLine": 7,
+                "code": "let isClosing = false;"
+              },
+              {
+                "oldLine": 5,
+                "newLine": 8,
+                "code": ""
+              },
+              {
+                "oldLine": 6,
+                "newLine": 9,
+                "code": "/**"
+              },
+              {
+                "oldLine": 8,
+                "newLine": 11,
+                "code": " */"
+              },
+              {
+                "oldLine": 9,
+                "newLine": 12,
+                "code": "function getOrCreateOverlay() {"
+              },
+              {
+                "oldLine": 10,
+                "newLine": 13,
+                "code": "  if (overlayElement) return overlayElement;"
+              },
+              {
+                "oldLine": 11,
+                "newLine": 14,
+                "code": ""
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 12,
+                "code": "  const backdrop = document.createElement(\"div\");"
+              },
+              {
+                "kind": "del",
+                "oldLine": 13,
+                "code": "  backdrop.className = \"photo-overlay-backdrop\";"
+              },
+              {
+                "kind": "del",
+                "oldLine": 14,
+                "code": "  backdrop.setAttribute(\"role\", \"dialog\");"
+              },
+              {
+                "kind": "del",
+                "oldLine": 15,
+                "code": "  backdrop.setAttribute(\"aria-modal\", \"true\");"
+              },
+              {
+                "kind": "del",
+                "oldLine": 16,
+                "code": "  backdrop.setAttribute(\"aria-label\", \"Profile Photo Preview\");"
+              },
+              {
+                "kind": "add",
+                "newLine": 15,
+                "code": "  const img = domGenerator.createTag(\"img\", \"\", {"
+              },
+              {
+                "kind": "add",
+                "newLine": 16,
+                "code": "    className: \"photo-overlay-img\","
+              },
+              {
+                "kind": "add",
+                "newLine": 17,
+                "code": "    attrs: {"
+              },
+              {
+                "kind": "add",
+                "newLine": 18,
+                "code": "      src: \"./assets/images/profile.jpg\","
+              },
+              {
+                "kind": "add",
+                "newLine": 19,
+                "code": "      alt: \"Jithin A Profile Photo\","
+              },
+              {
+                "kind": "add",
+                "newLine": 20,
+                "code": "    },"
+              },
+              {
+                "kind": "add",
+                "newLine": 21,
+                "code": "  });"
+              },
+              {
+                "oldLine": 17,
+                "newLine": 22,
+                "code": ""
+              },
+              {
+                "kind": "del",
+                "oldLine": 18,
+                "code": "  const container = document.createElement(\"div\");"
+              },
+              {
+                "kind": "del",
+                "oldLine": 19,
+                "code": "  container.className = \"photo-overlay-container\";"
+              },
+              {
+                "kind": "add",
+                "newLine": 23,
+                "code": "  const container = domGenerator.createTag(\"div\", img, {"
+              },
+              {
+                "kind": "add",
+                "newLine": 24,
+                "code": "    className: \"photo-overlay-container\","
+              },
+              {
+                "kind": "add",
+                "newLine": 25,
+                "code": "  });"
+              },
+              {
+                "oldLine": 20,
+                "newLine": 26,
+                "code": ""
+              },
+              {
+                "kind": "del",
+                "oldLine": 21,
+                "code": "  const img = document.createElement(\"img\");"
+              },
+              {
+                "kind": "del",
+                "oldLine": 22,
+                "code": "  img.className = \"photo-overlay-img\";"
+              },
+              {
+                "kind": "del",
+                "oldLine": 23,
+                "code": "  img.src = \"./assets/images/profile.jpg\";"
+              },
+              {
+                "kind": "del",
+                "oldLine": 24,
+                "code": "  img.alt = \"Jithin A Profile Photo\";"
+              },
+              {
+                "kind": "add",
+                "newLine": 27,
+                "code": "  const backdrop = domGenerator.createTag(\"div\", container, {"
+              },
+              {
+                "kind": "add",
+                "newLine": 28,
+                "code": "    className: \"photo-overlay-backdrop\","
+              },
+              {
+                "kind": "add",
+                "newLine": 29,
+                "code": "    attrs: {"
+              },
+              {
+                "kind": "add",
+                "newLine": 30,
+                "code": "      role: \"dialog\","
+              },
+              {
+                "kind": "add",
+                "newLine": 31,
+                "code": "      \"aria-modal\": \"true\","
+              },
+              {
+                "kind": "add",
+                "newLine": 32,
+                "code": "      \"aria-label\": \"Profile Photo Preview\","
+              },
+              {
+                "kind": "add",
+                "newLine": 33,
+                "code": "    },"
+              },
+              {
+                "kind": "add",
+                "newLine": 34,
+                "code": "  });"
+              },
+              {
+                "oldLine": 25,
+                "newLine": 35,
+                "code": ""
+              },
+              {
+                "kind": "del",
+                "oldLine": 26,
+                "code": "  container.appendChild(img);"
+              },
+              {
+                "kind": "del",
+                "oldLine": 27,
+                "code": "  backdrop.appendChild(container);"
+              },
+              {
+                "kind": "del",
+                "oldLine": 28,
+                "code": ""
+              }
+            ],
+            "note": "notes.md (Dec 6): rewrote photoOverlay.js with domGenerator (no manual createElement boilerplate)."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 29,
+                "newLine": 36,
+                "code": "  // Click anywhere on backdrop or image to close"
+              },
+              {
+                "oldLine": 30,
+                "newLine": 37,
+                "code": "  backdrop.addEventListener(\"click\", () => {"
+              },
+              {
+                "oldLine": 31,
+                "newLine": 38,
+                "code": "    closeOverlay();"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": "@@ -46,10 +53,11 @@",
+        "groups": [
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 46,
+                "newLine": 53,
+                "code": "}"
+              },
+              {
+                "oldLine": 47,
+                "newLine": 54,
+                "code": ""
+              },
+              {
+                "oldLine": 48,
+                "newLine": 55,
+                "code": "/**"
+              },
+              {
+                "oldLine": 50,
+                "newLine": 57,
+                "code": " */"
+              },
+              {
+                "oldLine": 51,
+                "newLine": 58,
+                "code": "export function openOverlay() {"
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 52,
+                "code": "  if (isClosing) return;"
+              },
+              {
+                "kind": "add",
+                "newLine": 59,
+                "code": "  if (isOpen || isClosing) return;"
+              },
+              {
+                "kind": "add",
+                "newLine": 60,
+                "code": "  isOpen = true;"
+              }
+            ],
+            "note": "notes.md (Dec 6): guard against duplicate open/toggle while the overlay animates."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 53,
+                "newLine": 61,
+                "code": "  const overlay = getOrCreateOverlay();"
+              },
+              {
+                "oldLine": 54,
+                "newLine": 62,
+                "code": ""
+              },
+              {
+                "oldLine": 55,
+                "newLine": 63,
+                "code": "  // Add keydown listener"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": "@@ -57,20 +65,23 @@",
+        "groups": [
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 57,
+                "newLine": 65,
+                "code": ""
+              },
+              {
+                "oldLine": 58,
+                "newLine": 66,
+                "code": "  // Trigger open animation"
+              },
+              {
+                "oldLine": 59,
+                "newLine": 67,
+                "code": "  requestAnimationFrame(() => {"
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 60,
+                "code": "    overlay.classList.add(\"open\");"
+              },
+              {
+                "kind": "add",
+                "newLine": 68,
+                "code": "    if (isOpen) {"
+              },
+              {
+                "kind": "add",
+                "newLine": 69,
+                "code": "      domGenerator.addClass(overlay, \"open\");"
+              },
+              {
+                "kind": "add",
+                "newLine": 70,
+                "code": "    }"
+              }
+            ],
+            "note": "notes.md (Dec 6): use domGenerator.addClass() to open (matches the domGenerator API)."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 61,
+                "newLine": 71,
+                "code": "  });"
+              },
+              {
+                "oldLine": 62,
+                "newLine": 72,
+                "code": "}"
+              },
+              {
+                "oldLine": 63,
+                "newLine": 73,
+                "code": ""
+              },
+              {
+                "oldLine": 64,
+                "newLine": 74,
+                "code": "/**"
+              },
+              {
+                "oldLine": 66,
+                "newLine": 76,
+                "code": " */"
+              },
+              {
+                "oldLine": 67,
+                "newLine": 77,
+                "code": "export function closeOverlay() {"
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 68,
+                "code": "  if (!overlayElement || !overlayElement.classList.contains(\"open\") || isClosing) return;"
+              },
+              {
+                "kind": "add",
+                "newLine": 78,
+                "code": "  if (!overlayElement || !isOpen || isClosing) return;"
+              },
+              {
+                "oldLine": 69,
+                "newLine": 79,
+                "code": ""
+              },
+              {
+                "kind": "add",
+                "newLine": 80,
+                "code": "  isOpen = false;"
+              }
+            ],
+            "note": "notes.md (Dec 6): close through the same state variables so Escape and backdrop share one path."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 70,
+                "newLine": 81,
+                "code": "  isClosing = true;"
+              },
+              {
+                "oldLine": 71,
+                "newLine": 82,
+                "code": "  document.removeEventListener(\"keydown\", handleKeyDown);"
+              },
+              {
+                "oldLine": 72,
+                "newLine": 83,
+                "code": ""
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 73,
+                "code": "  overlayElement.classList.remove(\"open\");"
+              },
+              {
+                "kind": "add",
+                "newLine": 84,
+                "code": "  domGenerator.removeClass(overlayElement, \"open\");"
+              }
+            ],
+            "note": "notes.md (Dec 6): replace classList.remove() with domGenerator.removeClass()."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 74,
+                "newLine": 85,
+                "code": ""
+              },
+              {
+                "oldLine": 75,
+                "newLine": 86,
+                "code": "  // Allow transition to finish before allowing re-open"
+              },
+              {
+                "oldLine": 76,
+                "newLine": 87,
+                "code": "  setTimeout(() => {"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": "@@ -79,10 +90,10 @@",
+        "groups": [
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 79,
+                "newLine": 90,
+                "code": "}"
+              },
+              {
+                "oldLine": 80,
+                "newLine": 91,
+                "code": ""
+              },
+              {
+                "oldLine": 81,
+                "newLine": 92,
+                "code": "/**"
+              },
+              {
+                "oldLine": 83,
+                "newLine": 94,
+                "code": " */"
+              },
+              {
+                "oldLine": 84,
+                "newLine": 95,
+                "code": "export function toggleOverlay() {"
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 85,
+                "code": "  if (overlayElement && overlayElement.classList.contains(\"open\")) {"
+              },
+              {
+                "kind": "add",
+                "newLine": 96,
+                "code": "  if (isOpen) {"
+              }
+            ],
+            "note": "notes.md (Dec 6): base the brand-click toggle on the shared isOpen state."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 86,
+                "newLine": 97,
+                "code": "    closeOverlay();"
+              },
+              {
+                "oldLine": 87,
+                "newLine": 98,
+                "code": "  } else {"
+              },
+              {
+                "oldLine": 88,
+                "newLine": 99,
+                "code": "    openOverlay();"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "utils/settingsManager.js",
+    "summary": "Moved preset themes into data/themes.json and rebuilt the Settings Dialog with domGenerator.",
+    "hunks": [
+      {
+        "header": "@@ -1,46 +1,8 @@",
+        "groups": [
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 1,
+                "newLine": 1,
+                "code": "\"use strict\";"
+              },
+              {
+                "oldLine": 2,
+                "newLine": 2,
+                "code": ""
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "add",
+                "newLine": 3,
+                "code": "import THEMES from \"../data/themes.json\";"
+              },
+              {
+                "kind": "add",
+                "newLine": 4,
+                "code": "import { domGenerator } from \"./domGenerator.js\";"
+              },
+              {
+                "oldLine": 4,
+                "newLine": 5,
+                "code": ""
+              },
+              {
+                "kind": "del",
+                "oldLine": 5,
+                "code": "const THEMES = ["
+              },
+              {
+                "kind": "del",
+                "oldLine": 6,
+                "code": "  {"
+              },
+              {
+                "kind": "del",
+                "oldLine": 7,
+                "code": "    id: \"classic-green\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 8,
+                "code": "    label: \"Classic Green\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 9,
+                "code": "    bg: \"#0d0d0d\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 10,
+                "code": "    fg: \"#33ff33\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 11,
+                "code": "  },"
+              },
+              {
+                "kind": "del",
+                "oldLine": 12,
+                "code": "  {"
+              },
+              {
+                "kind": "del",
+                "oldLine": 13,
+                "code": "    id: \"amber\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 14,
+                "code": "    label: \"Amber\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 15,
+                "code": "    bg: \"#0d0800\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 16,
+                "code": "    fg: \"#ffb000\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 17,
+                "code": "  },"
+              },
+              {
+                "kind": "del",
+                "oldLine": 18,
+                "code": "  {"
+              },
+              {
+                "kind": "del",
+                "oldLine": 19,
+                "code": "    id: \"dracula\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 20,
+                "code": "    label: \"Dracula\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 21,
+                "code": "    bg: \"#282a36\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 22,
+                "code": "    fg: \"#f8f8f2\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 23,
+                "code": "  },"
+              },
+              {
+                "kind": "del",
+                "oldLine": 24,
+                "code": "  {"
+              },
+              {
+                "kind": "del",
+                "oldLine": 25,
+                "code": "    id: \"gruvbox\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 26,
+                "code": "    label: \"Gruvbox\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 27,
+                "code": "    bg: \"#1d2021\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 28,
+                "code": "    fg: \"#ebdbb2\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 29,
+                "code": "  },"
+              },
+              {
+                "kind": "del",
+                "oldLine": 30,
+                "code": "  {"
+              },
+              {
+                "kind": "del",
+                "oldLine": 31,
+                "code": "    id: \"solarized-dark\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 32,
+                "code": "    label: \"Solarized\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 33,
+                "code": "    bg: \"#002b36\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 34,
+                "code": "    fg: \"#839496\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 35,
+                "code": "  },"
+              },
+              {
+                "kind": "del",
+                "oldLine": 36,
+                "code": "  {"
+              },
+              {
+                "kind": "del",
+                "oldLine": 37,
+                "code": "    id: \"light-mode\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 38,
+                "code": "    label: \"Light Mode\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 39,
+                "code": "    bg: \"#f7f7f7\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 40,
+                "code": "    fg: \"#111111\","
+              },
+              {
+                "kind": "del",
+                "oldLine": 41,
+                "code": "  },"
+              },
+              {
+                "kind": "del",
+                "oldLine": 42,
+                "code": "];"
+              },
+              {
+                "kind": "del",
+                "oldLine": 43,
+                "code": ""
+              }
+            ],
+            "note": "notes.md (Dec 6): keep themes in a separate JSON file and import them (data separated from logic)."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 44,
+                "newLine": 6,
+                "code": "const STORAGE_KEY = \"portfolio-theme\";"
+              },
+              {
+                "oldLine": 45,
+                "newLine": 7,
+                "code": ""
+              },
+              {
+                "oldLine": 46,
+                "newLine": 8,
+                "code": "// ─── Apply Theme ──────────────────────────────────────────────────────────────"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": "@@ -48,8 +10,10 @@",
+        "groups": [
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 48,
+                "newLine": 10,
+                "code": "function applyTheme(bg, fg) {"
+              },
+              {
+                "oldLine": 49,
+                "newLine": 11,
+                "code": "  document.documentElement.style.setProperty(\"--theme-bg\", bg);"
+              },
+              {
+                "oldLine": 50,
+                "newLine": 12,
+                "code": "  document.documentElement.style.setProperty(\"--theme-fg\", fg);"
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 51,
+                "code": "  document.body.style.backgroundColor = bg;"
+              },
+              {
+                "kind": "del",
+                "oldLine": 52,
+                "code": "  document.body.style.color = fg;"
+              },
+              {
+                "kind": "add",
+                "newLine": 13,
+                "code": "  domGenerator.applyStyle(document.body, {"
+              },
+              {
+                "kind": "add",
+                "newLine": 14,
+                "code": "    backgroundColor: bg,"
+              },
+              {
+                "kind": "add",
+                "newLine": 15,
+                "code": "    color: fg,"
+              },
+              {
+                "kind": "add",
+                "newLine": 16,
+                "code": "  });"
+              }
+            ],
+            "note": "notes.md (Dec 6): use domGenerator.applyStyle() for theme application."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 53,
+                "newLine": 17,
+                "code": "}"
+              },
+              {
+                "oldLine": 54,
+                "newLine": 18,
+                "code": ""
+              },
+              {
+                "oldLine": 55,
+                "newLine": 19,
+                "code": "function saveTheme(bg, fg) {"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": "@@ -73,54 +37,38 @@",
+        "groups": [
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 73,
+                "newLine": 37,
+                "code": "// ─── Build Settings Dialog ────────────────────────────────────────────────────"
+              },
+              {
+                "oldLine": 74,
+                "newLine": 38,
+                "code": ""
+              },
+              {
+                "oldLine": 75,
+                "newLine": 39,
+                "code": "function buildDialog() {"
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 77,
+                "code": "  const backdrop = document.createElement(\"div\");"
+              },
+              {
+                "kind": "del",
+                "oldLine": 78,
+                "code": "  backdrop.className = \"settings-backdrop\";"
+              },
+              {
+                "kind": "del",
+                "oldLine": 79,
+                "code": ""
+              },
+              {
+                "kind": "del",
+                "oldLine": 81,
+                "code": "  const dialog = document.createElement(\"div\");"
+              },
+              {
+                "kind": "del",
+                "oldLine": 82,
+                "code": "  dialog.className = \"settings-dialog\";"
+              },
+              {
+                "kind": "del",
+                "oldLine": 83,
+                "code": "  dialog.setAttribute(\"role\", \"dialog\");"
+              },
+              {
+                "kind": "del",
+                "oldLine": 84,
+                "code": "  dialog.setAttribute(\"aria-modal\", \"true\");"
+              },
+              {
+                "kind": "del",
+                "oldLine": 85,
+                "code": "  dialog.setAttribute(\"aria-label\", \"Settings\");"
+              },
+              {
+                "kind": "del",
+                "oldLine": 86,
+                "code": ""
+              }
+            ],
+            "note": "notes.md (Dec 6): build the settings backdrop with domGenerator to remove manual createElement boilerplate."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 87,
+                "newLine": 40,
+                "code": "  // ── Title bar ──"
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 88,
+                "code": "  const titleBar = document.createElement(\"div\");"
+              },
+              {
+                "kind": "del",
+                "oldLine": 89,
+                "code": "  titleBar.className = \"settings-titlebar\";"
+              },
+              {
+                "kind": "add",
+                "newLine": 41,
+                "code": "  const titleText = domGenerator.createTag(\"span\", \"[ SETTINGS ]\", {"
+              },
+              {
+                "kind": "add",
+                "newLine": 42,
+                "code": "    className: \"settings-title\","
+              },
+              {
+                "kind": "add",
+                "newLine": 43,
+                "code": "  });"
+              },
+              {
+                "oldLine": 90,
+                "newLine": 44,
+                "code": ""
+              },
+              {
+                "kind": "del",
+                "oldLine": 91,
+                "code": "  const titleText = document.createElement(\"span\");"
+              },
+              {
+                "kind": "del",
+                "oldLine": 92,
+                "code": "  titleText.className = \"settings-title\";"
+              },
+              {
+                "kind": "del",
+                "oldLine": 93,
+                "code": "  titleText.textContent = \"[ SETTINGS ]\";"
+              },
+              {
+                "kind": "add",
+                "newLine": 45,
+                "code": "  const closeBtn = domGenerator.createTag(\"button\", \"✕\", {"
+              },
+              {
+                "kind": "add",
+                "newLine": 46,
+                "code": "    className: \"settings-close\","
+              },
+              {
+                "kind": "add",
+                "newLine": 47,
+                "code": "    attrs: { \"aria-label\": \"Close settings\" },"
+              },
+              {
+                "kind": "add",
+                "newLine": 48,
+                "code": "  });"
+              },
+              {
+                "oldLine": 94,
+                "newLine": 49,
+                "code": ""
+              },
+              {
+                "kind": "del",
+                "oldLine": 95,
+                "code": "  const closeBtn = document.createElement(\"button\");"
+              },
+              {
+                "kind": "del",
+                "oldLine": 96,
+                "code": "  closeBtn.className = \"settings-close\";"
+              },
+              {
+                "kind": "del",
+                "oldLine": 97,
+                "code": "  closeBtn.textContent = \"✕\";"
+              },
+              {
+                "kind": "del",
+                "oldLine": 98,
+                "code": "  closeBtn.setAttribute(\"aria-label\", \"Close settings\");"
+              },
+              {
+                "kind": "add",
+                "newLine": 50,
+                "code": "  const titleBar = domGenerator.createTag(\"div\", [titleText, closeBtn], {"
+              },
+              {
+                "kind": "add",
+                "newLine": 51,
+                "code": "    className: \"settings-titlebar\","
+              },
+              {
+                "kind": "add",
+                "newLine": 52,
+                "code": "  });"
+              },
+              {
+                "oldLine": 99,
+                "newLine": 53,
+                "code": ""
+              },
+              {
+                "kind": "del",
+                "oldLine": 100,
+                "code": "  titleBar.appendChild(titleText);"
+              },
+              {
+                "kind": "del",
+                "oldLine": 101,
+                "code": "  titleBar.appendChild(closeBtn);"
+              },
+              {
+                "kind": "del",
+                "oldLine": 102,
+                "code": ""
+              },
+              {
+                "oldLine": 103,
+                "newLine": 54,
+                "code": "  // ── Preset themes ──"
+              },
+              {
+                "kind": "del",
+                "oldLine": 104,
+                "code": "  const presetsSection = document.createElement(\"div\");"
+              },
+              {
+                "kind": "del",
+                "oldLine": 105,
+                "code": "  presetsSection.className = \"settings-section\";"
+              },
+              {
+                "kind": "add",
+                "newLine": 55,
+                "code": "  const presetsLabel = domGenerator.createTag(\"div\", \"> PRESET THEMES\", {"
+              },
+              {
+                "kind": "add",
+                "newLine": 56,
+                "code": "    className: \"settings-section-label\","
+              },
+              {
+                "kind": "add",
+                "newLine": 57,
+                "code": "  });"
+              },
+              {
+                "oldLine": 106,
+                "newLine": 58,
+                "code": ""
+              },
+              {
+                "kind": "del",
+                "oldLine": 107,
+                "code": "  const presetsLabel = document.createElement(\"div\");"
+              },
+              {
+                "kind": "del",
+                "oldLine": 108,
+                "code": "  presetsLabel.className = \"settings-section-label\";"
+              },
+              {
+                "kind": "del",
+                "oldLine": 109,
+                "code": "  presetsLabel.textContent = \"> PRESET THEMES\";"
+              },
+              {
+                "kind": "del",
+                "oldLine": 110,
+                "code": "  presetsSection.appendChild(presetsLabel);"
+              },
+              {
+                "kind": "add",
+                "newLine": 59,
+                "code": "  const swatches = THEMES.map((theme) => {"
+              },
+              {
+                "kind": "add",
+                "newLine": 60,
+                "code": "    const swatch = domGenerator.createTag(\"button\", theme.label, {"
+              },
+              {
+                "kind": "add",
+                "newLine": 61,
+                "code": "      className: \"settings-swatch\","
+              },
+              {
+                "kind": "add",
+                "newLine": 62,
+                "code": "      style: {"
+              },
+              {
+                "kind": "add",
+                "newLine": 63,
+                "code": "        backgroundColor: theme.bg,"
+              },
+              {
+                "kind": "add",
+                "newLine": 64,
+                "code": "        color: theme.fg,"
+              },
+              {
+                "kind": "add",
+                "newLine": 65,
+                "code": "      },"
+              },
+              {
+                "kind": "add",
+                "newLine": 66,
+                "code": "      attrs: {"
+              },
+              {
+                "kind": "add",
+                "newLine": 67,
+                "code": "        \"data-theme-id\": theme.id,"
+              },
+              {
+                "kind": "add",
+                "newLine": 68,
+                "code": "        title: theme.label,"
+              },
+              {
+                "kind": "add",
+                "newLine": 69,
+                "code": "      },"
+              },
+              {
+                "kind": "add",
+                "newLine": 70,
+                "code": "    });"
+              },
+              {
+                "oldLine": 111,
+                "newLine": 71,
+                "code": ""
+              },
+              {
+                "kind": "del",
+                "oldLine": 112,
+                "code": "  const presetsGrid = document.createElement(\"div\");"
+              },
+              {
+                "kind": "del",
+                "oldLine": 113,
+                "code": "  presetsGrid.className = \"settings-presets\";"
+              },
+              {
+                "kind": "del",
+                "oldLine": 114,
+                "code": ""
+              },
+              {
+                "kind": "del",
+                "oldLine": 115,
+                "code": "  THEMES.forEach((theme) => {"
+              },
+              {
+                "kind": "del",
+                "oldLine": 116,
+                "code": "    const swatch = document.createElement(\"button\");"
+              },
+              {
+                "kind": "del",
+                "oldLine": 117,
+                "code": "    swatch.className = \"settings-swatch\";"
+              },
+              {
+                "kind": "del",
+                "oldLine": 118,
+                "code": "    swatch.setAttribute(\"data-theme-id\", theme.id);"
+              },
+              {
+                "kind": "del",
+                "oldLine": 119,
+                "code": "    swatch.setAttribute(\"title\", theme.label);"
+              },
+              {
+                "kind": "del",
+                "oldLine": 120,
+                "code": "    swatch.style.backgroundColor = theme.bg;"
+              },
+              {
+                "kind": "del",
+                "oldLine": 121,
+                "code": "    swatch.style.color = theme.fg;"
+              },
+              {
+                "kind": "del",
+                "oldLine": 122,
+                "code": "    swatch.textContent = theme.label;"
+              },
+              {
+                "kind": "del",
+                "oldLine": 123,
+                "code": ""
+              }
+            ],
+            "note": "notes.md (Dec 6): build the dialog/title bar with domGenerator.createTag()."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 124,
+                "newLine": 72,
+                "code": "    swatch.addEventListener(\"click\", () => {"
+              },
+              {
+                "oldLine": 125,
+                "newLine": 73,
+                "code": "      applyTheme(theme.bg, theme.fg);"
+              },
+              {
+                "oldLine": 126,
+                "newLine": 74,
+                "code": "      saveTheme(theme.bg, theme.fg);"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": "@@ -130,45 +78,48 @@",
+        "groups": [
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 130,
+                "newLine": 78,
+                "code": "      // Mark active swatch"
+              },
+              {
+                "oldLine": 131,
+                "newLine": 79,
+                "code": "      presetsGrid"
+              },
+              {
+                "oldLine": 132,
+                "newLine": 80,
+                "code": "        .querySelectorAll(\".settings-swatch\")"
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 133,
+                "code": "        .forEach((s) => s.classList.remove(\"active\"));"
+              },
+              {
+                "kind": "del",
+                "oldLine": 134,
+                "code": "      swatch.classList.add(\"active\");"
+              },
+              {
+                "kind": "add",
+                "newLine": 81,
+                "code": "        .forEach((s) => domGenerator.removeClass(s, \"active\"));"
+              },
+              {
+                "kind": "add",
+                "newLine": 82,
+                "code": "      domGenerator.addClass(swatch, \"active\");"
+              },
+              {
+                "oldLine": 135,
+                "newLine": 83,
+                "code": "    });"
+              },
+              {
+                "oldLine": 136,
+                "newLine": 84,
+                "code": ""
+              },
+              {
+                "kind": "del",
+                "oldLine": 137,
+                "code": "    presetsGrid.appendChild(swatch);"
+              },
+              {
+                "kind": "add",
+                "newLine": 85,
+                "code": "    return swatch;"
+              },
+              {
+                "oldLine": 138,
+                "newLine": 86,
+                "code": "  });"
+              },
+              {
+                "oldLine": 139,
+                "newLine": 87,
+                "code": ""
+              },
+              {
+                "kind": "del",
+                "oldLine": 140,
+                "code": "  presetsSection.appendChild(presetsGrid);"
+              },
+              {
+                "kind": "add",
+                "newLine": 88,
+                "code": "  const presetsGrid = domGenerator.createTag(\"div\", swatches, {"
+              },
+              {
+                "kind": "add",
+                "newLine": 89,
+                "code": "    className: \"settings-presets\","
+              },
+              {
+                "kind": "add",
+                "newLine": 90,
+                "code": "  });"
+              },
+              {
+                "oldLine": 141,
+                "newLine": 91,
+                "code": ""
+              },
+              {
+                "kind": "add",
+                "newLine": 92,
+                "code": "  const presetsSection = domGenerator.createTag("
+              },
+              {
+                "kind": "add",
+                "newLine": 93,
+                "code": "    \"div\","
+              },
+              {
+                "kind": "add",
+                "newLine": 94,
+                "code": "    [presetsLabel, presetsGrid],"
+              },
+              {
+                "kind": "add",
+                "newLine": 95,
+                "code": "    { className: \"settings-section\" }"
+              },
+              {
+                "kind": "add",
+                "newLine": 96,
+                "code": "  );"
+              },
+              {
+                "kind": "add",
+                "newLine": 97,
+                "code": ""
+              }
+            ],
+            "note": "notes.md (Dec 6): use domGenerator.addClass()/removeClass() for preset swatches."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 142,
+                "newLine": 98,
+                "code": "  // ── Custom colors ──"
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 143,
+                "code": "  const customSection = document.createElement(\"div\");"
+              },
+              {
+                "kind": "del",
+                "oldLine": 144,
+                "code": "  customSection.className = \"settings-section\";"
+              },
+              {
+                "kind": "add",
+                "newLine": 99,
+                "code": "  const customLabel = domGenerator.createTag(\"div\", \"> CUSTOM COLORS\", {"
+              },
+              {
+                "kind": "add",
+                "newLine": 100,
+                "code": "    className: \"settings-section-label\","
+              },
+              {
+                "kind": "add",
+                "newLine": 101,
+                "code": "  });"
+              },
+              {
+                "oldLine": 145,
+                "newLine": 102,
+                "code": ""
+              },
+              {
+                "kind": "del",
+                "oldLine": 146,
+                "code": "  const customLabel = document.createElement(\"div\");"
+              },
+              {
+                "kind": "del",
+                "oldLine": 147,
+                "code": "  customLabel.className = \"settings-section-label\";"
+              },
+              {
+                "kind": "del",
+                "oldLine": 148,
+                "code": "  customLabel.textContent = \"> CUSTOM COLORS\";"
+              },
+              {
+                "kind": "del",
+                "oldLine": 149,
+                "code": "  customSection.appendChild(customLabel);"
+              },
+              {
+                "kind": "del",
+                "oldLine": 150,
+                "code": ""
+              },
+              {
+                "kind": "del",
+                "oldLine": 151,
+                "code": "  const colorRows = document.createElement(\"div\");"
+              },
+              {
+                "kind": "del",
+                "oldLine": 152,
+                "code": "  colorRows.className = \"settings-color-rows\";"
+              },
+              {
+                "kind": "del",
+                "oldLine": 153,
+                "code": ""
+              },
+              {
+                "oldLine": 154,
+                "newLine": 103,
+                "code": "  // Helper to build a color row"
+              },
+              {
+                "oldLine": 155,
+                "newLine": 104,
+                "code": "  function makeColorRow(label, pickerId, defaultColor) {"
+              },
+              {
+                "kind": "del",
+                "oldLine": 156,
+                "code": "    const row = document.createElement(\"div\");"
+              },
+              {
+                "kind": "del",
+                "oldLine": 157,
+                "code": "    row.className = \"settings-color-row\";"
+              },
+              {
+                "kind": "add",
+                "newLine": 105,
+                "code": "    const lbl = domGenerator.createTag(\"label\", label, {"
+              },
+              {
+                "kind": "add",
+                "newLine": 106,
+                "code": "      className: \"settings-color-label\","
+              },
+              {
+                "kind": "add",
+                "newLine": 107,
+                "code": "      attrs: { for: pickerId },"
+              },
+              {
+                "kind": "add",
+                "newLine": 108,
+                "code": "    });"
+              },
+              {
+                "oldLine": 158,
+                "newLine": 109,
+                "code": ""
+              },
+              {
+                "kind": "del",
+                "oldLine": 159,
+                "code": "    const lbl = document.createElement(\"label\");"
+              },
+              {
+                "kind": "del",
+                "oldLine": 160,
+                "code": "    lbl.className = \"settings-color-label\";"
+              },
+              {
+                "kind": "del",
+                "oldLine": 161,
+                "code": "    lbl.setAttribute(\"for\", pickerId);"
+              },
+              {
+                "kind": "del",
+                "oldLine": 162,
+                "code": "    lbl.textContent = label;"
+              },
+              {
+                "kind": "add",
+                "newLine": 110,
+                "code": "    const picker = domGenerator.createTag(\"input\", \"\", {"
+              },
+              {
+                "kind": "add",
+                "newLine": 111,
+                "code": "      className: \"settings-color-picker\","
+              },
+              {
+                "kind": "add",
+                "newLine": 112,
+                "code": "      attrs: {"
+              },
+              {
+                "kind": "add",
+                "newLine": 113,
+                "code": "        type: \"color\","
+              },
+              {
+                "kind": "add",
+                "newLine": 114,
+                "code": "        id: pickerId,"
+              },
+              {
+                "kind": "add",
+                "newLine": 115,
+                "code": "        value: defaultColor,"
+              },
+              {
+                "kind": "add",
+                "newLine": 116,
+                "code": "      },"
+              },
+              {
+                "kind": "add",
+                "newLine": 117,
+                "code": "    });"
+              },
+              {
+                "oldLine": 163,
+                "newLine": 118,
+                "code": ""
+              },
+              {
+                "kind": "del",
+                "oldLine": 164,
+                "code": "    const picker = document.createElement(\"input\");"
+              },
+              {
+                "kind": "del",
+                "oldLine": 165,
+                "code": "    picker.type = \"color\";"
+              },
+              {
+                "kind": "del",
+                "oldLine": 166,
+                "code": "    picker.id = pickerId;"
+              },
+              {
+                "kind": "del",
+                "oldLine": 167,
+                "code": "    picker.className = \"settings-color-picker\";"
+              },
+              {
+                "kind": "del",
+                "oldLine": 168,
+                "code": "    picker.value = defaultColor;"
+              },
+              {
+                "kind": "add",
+                "newLine": 119,
+                "code": "    const row = domGenerator.createTag(\"div\", [lbl, picker], {"
+              },
+              {
+                "kind": "add",
+                "newLine": 120,
+                "code": "      className: \"settings-color-row\","
+              },
+              {
+                "kind": "add",
+                "newLine": 121,
+                "code": "    });"
+              },
+              {
+                "oldLine": 169,
+                "newLine": 122,
+                "code": ""
+              },
+              {
+                "kind": "del",
+                "oldLine": 170,
+                "code": "    row.appendChild(lbl);"
+              },
+              {
+                "kind": "del",
+                "oldLine": 171,
+                "code": "    row.appendChild(picker);"
+              }
+            ],
+            "note": "notes.md (Dec 6): build the custom color section with domGenerator."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 172,
+                "newLine": 123,
+                "code": "    return { row, picker };"
+              },
+              {
+                "oldLine": 173,
+                "newLine": 124,
+                "code": "  }"
+              },
+              {
+                "oldLine": 174,
+                "newLine": 125,
+                "code": ""
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": "@@ -182,8 +133,8 @@",
+        "groups": [
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 182,
+                "newLine": 133,
+                "code": "    }"
+              },
+              {
+                "oldLine": 183,
+                "newLine": 134,
+                "code": "  })();"
+              },
+              {
+                "oldLine": 184,
+                "newLine": 135,
+                "code": ""
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 185,
+                "code": "  const currentBg = saved?.bg ?? \"#0d0d0d\";"
+              },
+              {
+                "kind": "del",
+                "oldLine": 186,
+                "code": "  const currentFg = saved?.fg ?? \"#33ff33\";"
+              },
+              {
+                "kind": "add",
+                "newLine": 136,
+                "code": "  const currentBg = saved?.bg ?? THEMES[0]?.bg ?? \"#0d0d0d\";"
+              },
+              {
+                "kind": "add",
+                "newLine": 137,
+                "code": "  const currentFg = saved?.fg ?? THEMES[0]?.fg ?? \"#33ff33\";"
+              }
+            ],
+            "note": "notes.md (Dec 6): the themes JSON is the source of truth, so fall back to its first preset."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 187,
+                "newLine": 138,
+                "code": ""
+              },
+              {
+                "oldLine": 188,
+                "newLine": 139,
+                "code": "  const { row: bgRow, picker: bgPicker } = makeColorRow("
+              },
+              {
+                "oldLine": 189,
+                "newLine": 140,
+                "code": "    \"BACKGROUND  \","
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": "@@ -196,9 +147,9 @@",
+        "groups": [
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 196,
+                "newLine": 147,
+                "code": "    currentFg"
+              },
+              {
+                "oldLine": 197,
+                "newLine": 148,
+                "code": "  );"
+              },
+              {
+                "oldLine": 198,
+                "newLine": 149,
+                "code": ""
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 199,
+                "code": "  const applyCustomBtn = document.createElement(\"button\");"
+              },
+              {
+                "kind": "del",
+                "oldLine": 200,
+                "code": "  applyCustomBtn.className = \"settings-apply-btn\";"
+              },
+              {
+                "kind": "del",
+                "oldLine": 201,
+                "code": "  applyCustomBtn.textContent = \"[ APPLY ]\";"
+              },
+              {
+                "kind": "add",
+                "newLine": 150,
+                "code": "  const applyCustomBtn = domGenerator.createTag(\"button\", \"[ APPLY ]\", {"
+              },
+              {
+                "kind": "add",
+                "newLine": 151,
+                "code": "    className: \"settings-apply-btn\","
+              },
+              {
+                "kind": "add",
+                "newLine": 152,
+                "code": "  });"
+              }
+            ],
+            "note": "notes.md (Dec 6): build the apply button with domGenerator.createTag()."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 202,
+                "newLine": 153,
+                "code": ""
+              },
+              {
+                "oldLine": 203,
+                "newLine": 154,
+                "code": "  applyCustomBtn.addEventListener(\"click\", () => {"
+              },
+              {
+                "oldLine": 204,
+                "newLine": 155,
+                "code": "    const bg = bgPicker.value;"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": "@@ -208,23 +159,42 @@",
+        "groups": [
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 208,
+                "newLine": 159,
+                "code": "    // Deselect any active preset swatch"
+              },
+              {
+                "oldLine": 209,
+                "newLine": 160,
+                "code": "    presetsGrid"
+              },
+              {
+                "oldLine": 210,
+                "newLine": 161,
+                "code": "      .querySelectorAll(\".settings-swatch\")"
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 211,
+                "code": "      .forEach((s) => s.classList.remove(\"active\"));"
+              },
+              {
+                "kind": "add",
+                "newLine": 162,
+                "code": "      .forEach((s) => domGenerator.removeClass(s, \"active\"));"
+              }
+            ],
+            "note": "notes.md (Dec 6): use domGenerator.removeClass() for swatch state."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 212,
+                "newLine": 163,
+                "code": "  });"
+              },
+              {
+                "oldLine": 213,
+                "newLine": 164,
+                "code": ""
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 214,
+                "code": "  colorRows.appendChild(bgRow);"
+              },
+              {
+                "kind": "del",
+                "oldLine": 215,
+                "code": "  colorRows.appendChild(fgRow);"
+              },
+              {
+                "kind": "del",
+                "oldLine": 216,
+                "code": "  colorRows.appendChild(applyCustomBtn);"
+              },
+              {
+                "kind": "del",
+                "oldLine": 217,
+                "code": "  customSection.appendChild(colorRows);"
+              },
+              {
+                "kind": "add",
+                "newLine": 165,
+                "code": "  const colorRows = domGenerator.createTag("
+              },
+              {
+                "kind": "add",
+                "newLine": 166,
+                "code": "    \"div\","
+              },
+              {
+                "kind": "add",
+                "newLine": 167,
+                "code": "    [bgRow, fgRow, applyCustomBtn],"
+              },
+              {
+                "kind": "add",
+                "newLine": 168,
+                "code": "    { className: \"settings-color-rows\" }"
+              },
+              {
+                "kind": "add",
+                "newLine": 169,
+                "code": "  );"
+              },
+              {
+                "oldLine": 218,
+                "newLine": 170,
+                "code": ""
+              },
+              {
+                "kind": "add",
+                "newLine": 171,
+                "code": "  const customSection = domGenerator.createTag("
+              },
+              {
+                "kind": "add",
+                "newLine": 172,
+                "code": "    \"div\","
+              },
+              {
+                "kind": "add",
+                "newLine": 173,
+                "code": "    [customLabel, colorRows],"
+              },
+              {
+                "kind": "add",
+                "newLine": 174,
+                "code": "    { className: \"settings-section\" }"
+              },
+              {
+                "kind": "add",
+                "newLine": 175,
+                "code": "  );"
+              },
+              {
+                "kind": "add",
+                "newLine": 176,
+                "code": ""
+              }
+            ],
+            "note": "notes.md (Dec 6): compose the color rows/section with domGenerator-created nodes."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 219,
+                "newLine": 177,
+                "code": "  // ── Assemble dialog ──"
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 220,
+                "code": "  dialog.appendChild(titleBar);"
+              },
+              {
+                "kind": "del",
+                "oldLine": 221,
+                "code": "  dialog.appendChild(presetsSection);"
+              },
+              {
+                "kind": "del",
+                "oldLine": 222,
+                "code": "  dialog.appendChild(customSection);"
+              },
+              {
+                "kind": "del",
+                "oldLine": 223,
+                "code": "  backdrop.appendChild(dialog);"
+              },
+              {
+                "kind": "add",
+                "newLine": 178,
+                "code": "  const dialog = domGenerator.createTag("
+              },
+              {
+                "kind": "add",
+                "newLine": 179,
+                "code": "    \"div\","
+              },
+              {
+                "kind": "add",
+                "newLine": 180,
+                "code": "    [titleBar, presetsSection, customSection],"
+              },
+              {
+                "kind": "add",
+                "newLine": 181,
+                "code": "    {"
+              },
+              {
+                "kind": "add",
+                "newLine": 182,
+                "code": "      className: \"settings-dialog\","
+              },
+              {
+                "kind": "add",
+                "newLine": 183,
+                "code": "      attrs: {"
+              },
+              {
+                "kind": "add",
+                "newLine": 184,
+                "code": "        role: \"dialog\","
+              },
+              {
+                "kind": "add",
+                "newLine": 185,
+                "code": "        \"aria-modal\": \"true\","
+              },
+              {
+                "kind": "add",
+                "newLine": 186,
+                "code": "        \"aria-label\": \"Settings\","
+              },
+              {
+                "kind": "add",
+                "newLine": 187,
+                "code": "      },"
+              },
+              {
+                "kind": "add",
+                "newLine": 188,
+                "code": "    }"
+              },
+              {
+                "kind": "add",
+                "newLine": 189,
+                "code": "  );"
+              }
+            ],
+            "note": "notes.md (Dec 6): compose the dialog from domGenerator-created sections."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 224,
+                "newLine": 190,
+                "code": ""
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "add",
+                "newLine": 191,
+                "code": "  const backdrop = domGenerator.createTag(\"div\", dialog, {"
+              },
+              {
+                "kind": "add",
+                "newLine": 192,
+                "code": "    className: \"settings-backdrop\","
+              },
+              {
+                "kind": "add",
+                "newLine": 193,
+                "code": "  });"
+              },
+              {
+                "kind": "add",
+                "newLine": 194,
+                "code": ""
+              }
+            ],
+            "note": "notes.md (Dec 6): append the dialog into a domGenerator-created backdrop."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 225,
+                "newLine": 195,
+                "code": "  // ── Close behaviour ──"
+              },
+              {
+                "oldLine": 226,
+                "newLine": 196,
+                "code": "  function closeDialog() {"
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 227,
+                "code": "    backdrop.classList.remove(\"open\");"
+              },
+              {
+                "kind": "add",
+                "newLine": 197,
+                "code": "    domGenerator.removeClass(backdrop, \"open\");"
+              }
+            ],
+            "note": "notes.md (Dec 6): close via domGenerator.removeClass()."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 228,
+                "newLine": 198,
+                "code": "    setTimeout(() => backdrop.remove(), 280);"
+              },
+              {
+                "oldLine": 229,
+                "newLine": 199,
+                "code": "  }"
+              },
+              {
+                "oldLine": 230,
+                "newLine": 200,
+                "code": ""
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": "@@ -249,7 +219,7 @@",
+        "groups": [
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 249,
+                "newLine": 219,
+                "code": "        const activeSwatch = presetsGrid.querySelector("
+              },
+              {
+                "oldLine": 250,
+                "newLine": 220,
+                "code": "          `[data-theme-id=\"${match.id}\"]`"
+              },
+              {
+                "oldLine": 251,
+                "newLine": 221,
+                "code": "        );"
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 252,
+                "code": "        if (activeSwatch) activeSwatch.classList.add(\"active\");"
+              },
+              {
+                "kind": "add",
+                "newLine": 222,
+                "code": "        if (activeSwatch) domGenerator.addClass(activeSwatch, \"active\");"
+              }
+            ],
+            "note": "notes.md (Dec 6): mark the active swatch with domGenerator.addClass()."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 253,
+                "newLine": 223,
+                "code": "      });"
+              },
+              {
+                "oldLine": 254,
+                "newLine": 224,
+                "code": "    }"
+              },
+              {
+                "oldLine": 255,
+                "newLine": 225,
+                "code": "  }"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "header": "@@ -268,7 +238,7 @@",
+        "groups": [
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 268,
+                "newLine": 238,
+                "code": ""
+              },
+              {
+                "oldLine": 269,
+                "newLine": 239,
+                "code": "  // Trigger open animation on next frame"
+              },
+              {
+                "oldLine": 270,
+                "newLine": 240,
+                "code": "  requestAnimationFrame(() => {"
+              }
+            ]
+          },
+          {
+            "type": "change",
+            "lines": [
+              {
+                "kind": "del",
+                "oldLine": 271,
+                "code": "    requestAnimationFrame(() => backdrop.classList.add(\"open\"));"
+              },
+              {
+                "kind": "add",
+                "newLine": 241,
+                "code": "    requestAnimationFrame(() => domGenerator.addClass(backdrop, \"open\"));"
+              }
+            ],
+            "note": "notes.md (Dec 6): animate the backdrop open with domGenerator.addClass()."
+          },
+          {
+            "type": "context",
+            "lines": [
+              {
+                "oldLine": 272,
+                "newLine": 242,
+                "code": "  });"
+              },
+              {
+                "oldLine": 273,
+                "newLine": 243,
+                "code": "}"
+              },
+              {
+                "oldLine": 274,
+                "newLine": 244,
+                "code": ""
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {
+    "title": "reactivity-playground",
+    "description": "Compare manual, Object.defineProperty, and Proxy reactivity side by side.",
+    "codeUrl": "https://github.com/JithinAji/reactivity-playground",
+    "demoUrl": "https://jithinaji.github.io/reactivity-playground/"
+  },
+  {
+    "title": "JSONHelper",
+    "description": "A JSON state manager with undo/redo, batching, and path-based listeners.",
+    "codeUrl": "https://github.com/JithinAji/JSONHelper",
+    "demoUrl": "https://jithinaji.github.io/JSONHelper/"
+  }
+]

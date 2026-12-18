@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI and Me — Jithin A</title>
+    <meta name="description" content="Reflections on coding with AI, tools, and the craft of engineering by Jithin A.">
+    <link rel="icon" type="image/png" href="../../assets/icons/favicon.png">
+    <link rel="apple-touch-icon" href="../../assets/icons/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../style.css">
+    <script>
+      // Apply the saved portfolio Theme before paint on this standalone page.
+      try {
+        const saved = JSON.parse(localStorage.getItem("portfolio-theme"));
+        if (saved && saved.bg && saved.fg) {
+          document.documentElement.style.setProperty("--theme-bg", saved.bg);
+          document.documentElement.style.setProperty("--theme-fg", saved.fg);
+        }
+      } catch {
+        // Storage may be unavailable (private mode, blocked cookies).
+      }
+    </script>
+  </head>
+  <body class="blog-page">
+    <header class="site-navbar blog-navbar">
+      <a class="brand-link" href="../../index.html" aria-label="Back to Jithin A's portfolio">
+        <span class="brand-icon" data-brand-icon></span>
+      </a>
+      <h1 class="navbar-title">Jithin A</h1>
+      <div class="blog-nav-actions">
+        <a class="blog-nav-link" href="../">← all posts</a>
+        <button
+          type="button"
+          class="settings-icon"
+          data-open-settings
+          title="Settings"
+          aria-label="Open settings"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /><circle cx="12" cy="12" r="3" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content blog-main">
+      <nav class="blog-back" aria-label="Blog navigation">
+        <a class="terminal-link blog-back-link" href="../">← all posts</a>
+      </nav>
+
+      <article class="blog-post">
+        <header class="blog-post-header">
+          <h1 class="blog-post-title">AI and Me</h1>
+          <div class="blog-meta">
+            <span>July 12, 2026</span>
+            <span>3 min read</span>
+            <span class="blog-tag">Reflections</span>
+          </div>
+        </header>
+
+        <div class="blog-prose">
+          <p>It’s been some time since I started using AI for coding, and things have definitely changed.</p>
+
+          <p>Previously, I would go through blog posts, documentation, Stack Overflow, and countless Google searches to figure out why something was happening.</p>
+
+          <p>Then I got used to ChatGPT. Initially, it felt like a glorified Google search. Instead of sifting through multiple URLs to find what I needed, I could ask ChatGPT directly. Of course, how useful its answer was depended on how accurately I described what I was looking for.</p>
+
+          <p>For a while, everything was fine. Coding wasn’t dead; problem-solving still exists. I was patient enough to follow what ChatGPT was telling me.</p>
+
+          <p>But over time, I noticed I wasn’t reading as much. I was encouraged to be fast, and slowly lost the ability to sit with something—to read it and understand it. I began skipping most of the explanation and jumping straight to the code block that promised to fix the bug.</p>
+
+          <p>Then came Cursor. Now, I don’t always have to read the code either. A vague description of what I intend to do can generate a large amount of code that appears to do the task. Whether it does exactly what I wanted often feels secondary. If it works on first inspection, it’s easy to move on.</p>
+
+          <p>I don’t enjoy coding in the same way now. As someone once said:</p>
+
+          <blockquote>
+            <p>“Manassil kuttabodham thonniyal pinne cheyyunnathellam yanthrikamai thonnum.”</p>
+          </blockquote>
+
+          <p>When guilt enters the mind, everything that follows can start to feel mechanical.</p>
+
+          <p>I know I have to figure something out. My concern isn’t only what AI will do to my job. It’s whether this is how I want to spend nine hours of my day.</p>
+
+          <p>Right now, what I feel is confusion. But figuring things out is still what I intend to do.</p>
+        </div>
+      </article>
+
+      <nav class="blog-post-footer" aria-label="Blog navigation">
+        <a class="terminal-link" href="../">← all posts</a>
+        <a class="terminal-link" href="../../index.html">← back to portfolio</a>
+      </nav>
+    </main>
+
+    <script type="module" src="../blog.js"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+---
+status: accepted
+---
+
+# Intro gate offers Simple and Rabbit Hole modes
+
+Every page load now starts with an **Intro Gate**: a full-screen choice between the **Blue Pill** and the **Red Pill**. The gate exists because the portfolio's full experience assumes a typewriter reveal and a keyboard layer; on a phone those are friction, not delight. Choosing the **Blue Pill** starts **Simple Mode**, which renders the whole story immediately and omits the Refactor Diff, the Footer Bar, and the Keyboard Layer. Choosing the **Red Pill** starts **Rabbit Hole Mode**, which forces the Typing Animation on, shows the Refactor Diff, and installs the Footer Bar and Keyboard Layer. The gate is not persisted: the intro is a deliberate every-visit ritual, and reloading is the only way back to it.
+
+The Red Pill is offered only to **Desktop Capable** devices, detected by hover and fine-pointer capability rather than a user-agent string. On touch devices both pills still render as buttons, but the Red Pill is inert (`aria-disabled`, still focusable) and labelled “Desktop only”; it is not hidden, because hiding the constraint would make the site look inconsistent across devices. The gate itself reveals instantly and uses standard button activation, so no temporary shortcut layer exists before the real Keyboard Layer is installed. Leaving the gate plays a single scale-and-glow “impact” pulse into a fade; under `prefers-reduced-motion` it fades without the pulse. On narrow screens the pills stack as full-width buttons, with the Blue Pill first.
+
+Alternatives considered and rejected: persisting the mode and skipping the gate (turns the intro into a one-time modal and requires a mode-switch UI); typing the intro itself (Simple Mode would already have shown the animation it promises to avoid); hiding the Red Pill on touch (silently removes the rabbit hole instead of explaining the limitation); letting a tap on the Red Pill fall back to Simple Mode (conflates two choices). Consequences: startup becomes a two-phase flow, Footer Bar and Keyboard Layer installation must move behind the Red Pill, Simple Mode visitors lose `:set typing`, search, and help, and the Refactor Diff is unreachable on touch devices by design.

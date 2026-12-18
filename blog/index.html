@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Writing — Jithin A</title>
+    <meta name="description" content="Notes on JavaScript internals, tools, and the craft of building software by Jithin A.">
+    <link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+    <link rel="apple-touch-icon" href="../assets/icons/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <script>
+      // Apply the saved portfolio Theme before paint on this standalone page.
+      try {
+        const saved = JSON.parse(localStorage.getItem("portfolio-theme"));
+        if (saved && saved.bg && saved.fg) {
+          document.documentElement.style.setProperty("--theme-bg", saved.bg);
+          document.documentElement.style.setProperty("--theme-fg", saved.fg);
+        }
+      } catch {
+        // Storage may be unavailable (private mode, blocked cookies).
+      }
+    </script>
+  </head>
+  <body class="blog-page">
+    <header class="site-navbar blog-navbar">
+      <a class="brand-link" href="../index.html" aria-label="Back to Jithin A's portfolio">
+        <span class="brand-icon" data-brand-icon></span>
+      </a>
+      <h1 class="navbar-title">Jithin A</h1>
+      <div class="blog-nav-actions">
+        <a class="blog-nav-link" href="../index.html">← portfolio</a>
+        <button
+          type="button"
+          class="settings-icon"
+          data-open-settings
+          title="Settings"
+          aria-label="Open settings"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /><circle cx="12" cy="12" r="3" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content blog-main">
+      <header class="blog-index-header">
+        <h1 class="blog-index-title">Writing</h1>
+        <p class="blog-index-intro">Notes on JavaScript internals, tools, and the craft of building software.</p>
+      </header>
+
+      <ul class="blog-index-list">
+        <li class="blog-index-item">
+          <article>
+            <h2 class="blog-index-item-title">
+              <a href="./javascript-hard-parts/">In This Age of AI, I took a course on Javascript the Hard Parts, But why?</a>
+            </h2>
+            <div class="blog-meta">
+              <span>October 25, 2026</span>
+              <span>5 min read</span>
+              <span class="blog-tag">JavaScript Internals</span>
+            </div>
+            <p class="blog-excerpt">Why I took a JavaScript course in the age of AI, and what execution contexts, the call stack, callbacks, and closures actually taught me.</p>
+            <a class="terminal-link blog-read-link" href="./javascript-hard-parts/">read →</a>
+          </article>
+        </li>
+
+        <li class="blog-index-item">
+          <article>
+            <h2 class="blog-index-item-title">
+              <a href="./ai-and-me/">AI and Me</a>
+            </h2>
+            <div class="blog-meta">
+              <span>July 12, 2026</span>
+              <span>3 min read</span>
+              <span class="blog-tag">Reflections</span>
+            </div>
+            <p class="blog-excerpt">A reflection on what AI-assisted coding changed, what it made me skip, and why the craft stopped feeling the same.</p>
+            <a class="terminal-link blog-read-link" href="./ai-and-me/">read →</a>
+          </article>
+        </li>
+      </ul>
+
+      <p class="blog-til-note">
+        Shorter notes live in
+        <a class="terminal-link" href="https://github.com/JithinAji/til/tree/main" target="_blank" rel="noopener noreferrer">TIL</a>.
+      </p>
+
+      <nav class="blog-index-footer" aria-label="Blog navigation">
+        <a class="terminal-link" href="../index.html">← back to portfolio</a>
+      </nav>
+    </main>
+
+    <script type="module" src="./blog.js"></script>
+  </body>
+</html>

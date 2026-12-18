@@ -1,0 +1,45 @@
+[
+  {
+    "id": "classic-green",
+    "label": "Classic Green",
+    "bg": "#0d0d0d",
+    "fg": "#33ff33"
+  },
+  {
+    "id": "amber",
+    "label": "Amber",
+    "bg": "#0d0800",
+    "fg": "#ffb000"
+  },
+  {
+    "id": "dracula",
+    "label": "Dracula",
+    "bg": "#282a36",
+    "fg": "#f8f8f2"
+  },
+  {
+    "id": "gruvbox",
+    "label": "Gruvbox",
+    "bg": "#1d2021",
+    "fg": "#ebdbb2"
+  },
+  {
+    "id": "solarized-dark",
+    "label": "Solarized",
+    "bg": "#002b36",
+    "fg": "#839496"
+  },
+  {
+    "id": "light-mode",
+    "label": "Light Mode",
+    "bg": "#f7f7f7",
+    "fg": "#111111"
+  },
+  {
+    "id": "black-white",
+    "label": "Black & White",
+    "bg": "#000000",
+    "fg": "#ffffff"
+  }
+]
+

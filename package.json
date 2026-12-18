@@ -1,22 +1,14 @@
 {
-  "name": "portfolio",
-  "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "start": "webpack --config webpack.config.js"
+  "type": "module",
+  "dependencies": {
+    "@jithinaji/typeit": "^1.0.0"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "devDependencies": {
-    "css-loader": "^5.2.5",
-    "mini-css-extract-plugin": "^1.6.0",
-    "sass": "^1.66.1",
-    "sass-loader": "^11.1.1",
-    "style-loader": "^2.0.0",
-    "webpack": "^5.37.1",
-    "webpack-cli": "^4.7.0"
+    "vite": "^8.3.7"
   },
-  "dependencies": {}
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  }
 }

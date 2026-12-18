@@ -1,0 +1,23 @@
+{
+  "posts": [
+    {
+      "slug": "javascript-hard-parts",
+      "title": "In This Age of AI, I took a course on Javascript the Hard Parts, But why?",
+      "date": "October 25, 2026",
+      "readTime": "5 min read",
+      "tag": "JavaScript Internals"
+    },
+    {
+      "slug": "ai-and-me",
+      "title": "AI and Me",
+      "date": "July 12, 2026",
+      "readTime": "3 min read",
+      "tag": "Reflections"
+    }
+  ],
+  "til": {
+    "title": "TIL",
+    "description": "A collection of things I learn daily.",
+    "url": "https://github.com/JithinAji/til/tree/main"
+  }
+}
