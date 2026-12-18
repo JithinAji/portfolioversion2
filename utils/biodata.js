@@ -1,9 +1,8 @@
 "use strict";
 
 import { domGenerator } from "./domGenerator.js";
-
-const PROFILE_IMAGE = "./assets/images/profile.jpg";
-const UPI_QR_IMAGE = "./assets/images/upi-qr.png";
+import PROFILE_IMAGE from "../assets/images/profile.jpg";
+import UPI_QR_IMAGE from "../assets/images/upi-qr.png";
 const UPI_ID = "jithin396-2@okhdfcbank";
 const EMAIL = "jithin396@gmail.com";
 const INSTAGRAM_URL = "https://www.instagram.com/_jithin_aji_/";
