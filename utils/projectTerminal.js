@@ -11,7 +11,7 @@ const TYPING_VARIATION = 12;
  * Builds one Project Entry's markup without its typed text or links.
  * @returns {{ item: HTMLLIElement, name: HTMLElement, description: HTMLElement, links: HTMLElement }}
  */
-function createProjectEntry() {
+export function createProjectEntry() {
   const name = domGenerator.createTag("div", "", {
     className: "terminal-project-name",
   });
@@ -40,7 +40,7 @@ function createProjectEntry() {
  * @param {HTMLElement} container
  * @param {Object} project
  */
-function appendProjectLinks(container, project) {
+export function appendProjectLinks(container, project) {
   const links = [
     {
       label: "code",

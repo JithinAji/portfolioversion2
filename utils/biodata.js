@@ -8,6 +8,8 @@ const EMAIL = "jithin396@gmail.com";
 const INSTAGRAM_URL = "https://www.instagram.com/_jithin_aji_/";
 const GITHUB_URL = "https://github.com/JithinAji";
 
+export { EMAIL, GITHUB_URL };
+
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 

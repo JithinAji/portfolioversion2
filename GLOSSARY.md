@@ -9,7 +9,7 @@ The full-screen opening choice, shown on every page load, that asks the visitor 
 _Avoid_: Page, Landing Page, Splash Screen, Mode Picker, Pill Dialog
 
 **Simple Mode**:
-The portfolio experience chosen with the Blue Pill: the whole story is present immediately, without the Typing Animation, the Refactor Diff, the Footer Bar, or the Keyboard Layer.
+The portfolio experience chosen with the Blue Pill: the whole story is present immediately, without the Typing Animation, the Refactor Diff, the Footer Bar, or the Keyboard Layer. It is HR-friendly: the Small Bio and Projects come first in priority, and the active Theme is unchanged.
 _Avoid_: Blue Pill Mode, Basic Mode, Lite Mode, Static Mode
 
 **Rabbit Hole Mode**:
@@ -23,6 +23,18 @@ _Avoid_: Simple Mode Button, Basic Choice
 **Red Pill**:
 The Intro Gate button that selects Rabbit Hole Mode. Shown but inert on touch devices, labelled “Desktop only.”
 _Avoid_: Full Mode Button, Advanced Choice
+
+**HR Reader**:
+A recruiter scanning quickly who must find Jithin A's role, Small Bio, Projects, and contact links within the first screen or first scroll of Simple Mode, without interacting.
+_Avoid_: HR, Recruiter Mode, Hiring Manager
+
+**Small Bio**:
+The short, professional bio presented at the start of Simple Mode, distinct from the comic self-deprecating introduction and the notes in the Biodata Dialog.
+_Avoid_: Bio Modal, About Section, Full Bio
+
+**Projects Section**:
+The unified, early presentation of all projects in Simple Mode, combining the work shown in the story with the projects in the Project Terminal.
+_Avoid_: Other Projects, Project List, Portfolio Showcase
 
 **Desktop Capable**:
 A device with a mouse or trackpad that can hover and target precisely, making the Red Pill available.
@@ -93,8 +105,8 @@ A developer-comment-style explanation attached to a logical change group in a Re
 _Avoid_: Hover Tooltip, Diff Comment, Change Note
 
 **Project Terminal**:
-The compact project list after the closing thesis that shows the other projects with their one-line descriptions and `code` / `demo` links.
-_Avoid_: Project List, Projects Card, Terminal Box
+In Rabbit Hole Mode, the compact project list after the closing thesis that shows the other projects with their one-line descriptions and `code` / `demo` links.
+_Avoid_: Projects Section, Project List, Projects Card, Terminal Box
 
 **Project Entry**:
 One project line inside the Project Terminal, showing the project name, description, and links.

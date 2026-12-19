@@ -2215,6 +2215,20 @@ body.intro-open {
   font-style: italic;
 }
 
+/* Simple Mode priority block (ADR 0007): role, contact, Bio, Projects. */
+.simple-mode-priority {
+  margin: 0 0 2rem;
+}
+
+.simple-mode-role {
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+}
+
+.simple-mode-contact {
+  margin: 0 0 1rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pill {
     transition: none;

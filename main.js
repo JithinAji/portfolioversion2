@@ -13,6 +13,7 @@ import { BRAND_ICON_PATH } from "./utils/brandIconData.js";
 import { openBiodata } from "./utils/biodata.js";
 import { renderRefactorDiff } from "./utils/refactorDiff.js";
 import { renderProjectTerminal } from "./utils/projectTerminal.js";
+import { renderSimpleModePriority } from "./utils/simpleModePriority.js";
 import { renderWritingSection } from "./utils/writingSection.js";
 import { openHelp } from "./utils/helpMenu.js";
 import { installKeymap } from "./utils/keymap.js";
@@ -27,6 +28,13 @@ async function renderPortfolio(container = body, options = {}) {
   const continueStory = async () => {
     if (!simpleMode) await waitUserContinue(container);
   };
+
+  // Simple Mode (ADR 0007): role, contact, Small Bio, and the unified
+  // Projects Section come first for an HR Reader; the story follows below,
+  // displaced but unchanged. Rabbit Hole Mode keeps the story order.
+  if (simpleMode) {
+    renderSimpleModePriority(container);
+  }
 
   // Content block 1
   const introParagraph = domGenerator.createTag("p", "");
