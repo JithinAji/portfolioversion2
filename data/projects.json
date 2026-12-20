@@ -10,5 +10,11 @@
     "description": "A JSON state manager with undo/redo, batching, and path-based listeners.",
     "codeUrl": "https://github.com/JithinAji/JSONHelper",
     "demoUrl": "https://jithinaji.github.io/JSONHelper/"
+  },
+  {
+    "title": "chess-dashboard",
+    "description": "A Chess.com showcase with current ratings and monthly games.",
+    "codeUrl": "https://github.com/JithinAji/chess-dashboard",
+    "demoUrl": "https://jithinaji.github.io/chess-dashboard/"
   }
 ]
